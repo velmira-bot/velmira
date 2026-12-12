@@ -991,6 +991,10 @@ export const AdminDashboardPage: React.FC = () => {
                       { name: 'GUCCI Gold', url: '/watches/gucci-ladies-gold.jpg' },
                       { name: 'GUCCI Green', url: '/watches/gucci-ladies-green.jpg' },
                       { name: 'GUCCI Black', url: '/watches/gucci-ladies-black.jpg' },
+                      { name: 'Two-Tone White', url: '/watches/gucci-twotone-white.jpg' },
+                      { name: 'Two-Tone Gold', url: '/watches/gucci-twotone-gold.jpg' },
+                      { name: 'Two-Tone Green', url: '/watches/gucci-twotone-green.jpg' },
+                      { name: 'Two-Tone Black', url: '/watches/gucci-twotone-black.jpg' },
                     ].map((preset, pIdx) => (
                       <button
                         key={pIdx}

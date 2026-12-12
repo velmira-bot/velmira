@@ -59,6 +59,17 @@ export const WATCH_SLIDES: WatchSlide[] = [
     price: '₹5,600',
     priceAED: 'AED 249',
     link: '/watches/prod-gucci-ladies?color=Green'
+  },
+  {
+    id: 'slide-5',
+    image: '/watches/gucci-twotone-white.jpg',
+    category: 'SWISS MADE • LADIES SIZE',
+    title: 'GUCCI TWO-TONE — WHITE & GOLD',
+    subtitle: 'Two-tone steel & gold bracelet with diamond bezel and 4 dial finishes.',
+    movement: 'Swiss Made • Ladies Size • White, Gold, Green, Black',
+    price: '₹5,600',
+    priceAED: 'AED 249',
+    link: '/watches/prod-gucci-ladies-twotone?color=White'
   }
 ];
 

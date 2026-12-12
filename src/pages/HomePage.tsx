@@ -39,6 +39,13 @@ export const HomePage: React.FC = () => {
       subtitle: "Signature GG Motif Dial Collection",
       image: "/watches/gucci-ladies-green.jpg",
       tag: "4 COLOURS"
+    },
+    {
+      name: "GUCCI Two-Tone — Ladies",
+      categoryKey: "Women's Watches",
+      subtitle: "Two-Tone Bracelet • White, Gold, Green & Black",
+      image: "/watches/gucci-twotone-white.jpg",
+      tag: "AED 249"
     }
   ];
 

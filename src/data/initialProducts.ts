@@ -106,6 +106,61 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Water Resistance': '3 ATM'
     },
     createdAt: '2026-12-12T22:00:00Z'
+  },
+  {
+    id: 'prod-gucci-ladies-twotone',
+    name: 'GUCCI Ladies Size Two-Tone Diamond Bezel Watch',
+    brand: 'GUCCI',
+    category: "Women's Watches",
+    subcategory: 'Swiss Luxury Quartz',
+    originalPrice: 11200,
+    discountedPrice: 5600,
+    originalPriceAED: 499,
+    priceAED: 249,
+    discountPercentage: 50,
+    rating: 4.9,
+    ratingCount: 190,
+    reviewCount: 0,
+    images: [
+      '/watches/gucci-twotone-white.jpg',
+      '/watches/gucci-twotone-gold.jpg',
+      '/watches/gucci-twotone-green.jpg',
+      '/watches/gucci-twotone-black.jpg'
+    ],
+    sizes: ['Ladies Size'],
+    colors: [
+      { name: 'White', hex: '#F7F7F5', image: '/watches/gucci-twotone-white.jpg' },
+      { name: 'Gold', hex: '#D4AF37', image: '/watches/gucci-twotone-gold.jpg' },
+      { name: 'Green', hex: '#4B6435', image: '/watches/gucci-twotone-green.jpg' },
+      { name: 'Black', hex: '#1A1A1A', image: '/watches/gucci-twotone-black.jpg' }
+    ],
+    stock: 25,
+    isFeatured: true,
+    isTrending: true,
+    isBestSeller: true,
+    isNewArrival: true,
+    isTopDeal: true,
+    description:
+      'Elegant GUCCI Ladies Size two-tone timepiece pairing brushed stainless steel and gold-tone centre links with a diamond-set bezel and signature horizontal-ribbed GG motif dial. Available in White, Gold, Green, and Black dial finishes.',
+    watchType: 'Swiss Made • Ladies Size',
+    dialColor: 'White / Gold / Green / Black',
+    strapMaterial: 'Two-Tone Steel & Gold Link Bracelet',
+    caseMaterial: 'Two-Tone Steel Case • Diamond-Set Bezel',
+    availability: 'In Stock (Ships in 24 Hours)',
+    fabric: 'Stainless Steel & Gold Tone, Sapphire Crystal',
+    fit: 'Ladies Size • Integrated Butterfly Clasp',
+    pattern: 'Signature GG Motif Dial with Crystal Bezel',
+    occasion: 'Luxury Everyday Wear & Evening Formals',
+    care: 'Wipe with soft microfiber cloth after wear.',
+    specifications: {
+      'Brand': 'GUCCI (Swiss Made)',
+      'Size': 'Ladies Size',
+      'Dial Options': 'White, Gold, Green, Black',
+      'Bezel': 'Diamond-Set Bezel',
+      'Bracelet': 'Two-Tone Steel & Gold Link Bracelet with GUCCI Clasp',
+      'Water Resistance': '3 ATM'
+    },
+    createdAt: '2026-12-12T22:20:00Z'
   }
 ];
 
