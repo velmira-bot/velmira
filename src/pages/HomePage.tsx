@@ -25,6 +25,20 @@ export const HomePage: React.FC = () => {
       subtitle: "Full Gold Brushed Wave Bracelet",
       image: "/watches/ebel-25mm-gold.jpg",
       tag: "GOLD EDITION"
+    },
+    {
+      name: "GUCCI Ladies — White & Gold",
+      categoryKey: "Women's Watches",
+      subtitle: "Diamond Bezel • White, Gold, Green & Black",
+      image: "/watches/gucci-ladies-white.jpg",
+      tag: "AED 249"
+    },
+    {
+      name: "GUCCI Ladies — Green & Black",
+      categoryKey: "Women's Watches",
+      subtitle: "Signature GG Motif Dial Collection",
+      image: "/watches/gucci-ladies-green.jpg",
+      tag: "4 COLOURS"
     }
   ];
 

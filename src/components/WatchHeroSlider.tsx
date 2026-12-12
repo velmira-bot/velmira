@@ -37,6 +37,28 @@ export const WATCH_SLIDES: WatchSlide[] = [
     price: '₹10,100',
     priceAED: 'AED 449',
     link: '/watches/prod-ebel-25mm?color=Gold'
+  },
+  {
+    id: 'slide-3',
+    image: '/watches/gucci-ladies-white.jpg',
+    category: 'SWISS MADE • LADIES SIZE',
+    title: 'GUCCI LADIES — WHITE & GOLD',
+    subtitle: 'Signature GG motif dial with diamond-set bezel and integrated gold-tone bracelet.',
+    movement: 'Swiss Made • Ladies Size • 4 Dial Finishes',
+    price: '₹5,600',
+    priceAED: 'AED 249',
+    link: '/watches/prod-gucci-ladies?color=White'
+  },
+  {
+    id: 'slide-4',
+    image: '/watches/gucci-ladies-green.jpg',
+    category: 'SWISS MADE • LADIES SIZE',
+    title: 'GUCCI LADIES — GREEN & BLACK',
+    subtitle: 'Available in White, Gold, Green, and Black dial variations.',
+    movement: 'Swiss Made • Ladies Size • Diamond Bezel',
+    price: '₹5,600',
+    priceAED: 'AED 249',
+    link: '/watches/prod-gucci-ladies?color=Green'
   }
 ];
 

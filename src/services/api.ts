@@ -5,7 +5,7 @@ const API_BASE = '/api';
 
 // Local storage keys for resilience & fallback
 const LS_KEYS = {
-  PRODUCTS: 'velmira_products_cache_v3',
+  PRODUCTS: 'velmira_products_cache_v4',
   ORDERS: 'velmira_orders_cache',
   COUPONS: 'velmira_coupons_cache',
   WISHLIST: 'velmira_wishlist_cache',
