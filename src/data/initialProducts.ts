@@ -5,7 +5,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-ebel-25mm',
     name: 'EBEL Sport Classic 25mm Diamond Mother-of-Pearl',
     brand: 'EBEL',
-    category: "Women's Watches",
+    category: 'Luxury Watches',
     subcategory: 'Swiss Luxury Quartz',
     originalPrice: 19999,
     discountedPrice: 10100,

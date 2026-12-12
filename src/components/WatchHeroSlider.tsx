@@ -19,68 +19,46 @@ export const WATCH_SLIDES: WatchSlide[] = [
   {
     id: 'slide-1',
     image: '/watches/ebel-25mm-silver.jpg',
-    category: 'SWISS MADE • 25MM',
-    title: 'EBEL SPORT CLASSIC — SILVER & GOLD',
-    subtitle: 'Mother-of-pearl diamond dial with signature two-tone brushed wave-link bracelet.',
-    movement: 'Swiss Luxury Quartz • 25mm Diamond Bezel',
+    category: 'LUXURY WATCHES • 25MM',
+    title: 'EBEL SPORT CLASSIC 25MM',
+    subtitle: 'Mother-of-pearl diamond dial with signature wave-link bracelet in Silver & Gold.',
+    movement: 'Swiss Luxury Quartz • 2 Colour Variants',
     price: '₹10,100',
     priceAED: 'AED 449',
-    link: '/watches/prod-ebel-25mm?color=Silver'
+    link: '/watches/prod-ebel-25mm'
   },
   {
     id: 'slide-2',
-    image: '/watches/ebel-25mm-gold.jpg',
-    category: 'SWISS MADE • 25MM',
-    title: 'EBEL SPORT CLASSIC — FULL GOLD',
-    subtitle: 'Luminous mother-of-pearl diamond dial framed in full gold brushed wave-link steel.',
-    movement: 'Swiss Luxury Quartz • 25mm Diamond Bezel',
-    price: '₹10,100',
-    priceAED: 'AED 449',
-    link: '/watches/prod-ebel-25mm?color=Gold'
-  },
-  {
-    id: 'slide-3',
     image: '/watches/gucci-ladies-white.jpg',
-    category: 'SWISS MADE • LADIES SIZE',
-    title: 'GUCCI LADIES — WHITE & GOLD',
+    category: 'LADIES WATCHES • GOLD',
+    title: 'GUCCI LADIES — GOLD EDITION',
     subtitle: 'Signature GG motif dial with diamond-set bezel and integrated gold-tone bracelet.',
     movement: 'Swiss Made • Ladies Size • 4 Dial Finishes',
     price: '₹5,600',
     priceAED: 'AED 249',
-    link: '/watches/prod-gucci-ladies?color=White'
+    link: '/watches/prod-gucci-ladies'
   },
   {
-    id: 'slide-4',
-    image: '/watches/gucci-ladies-green.jpg',
-    category: 'SWISS MADE • LADIES SIZE',
-    title: 'GUCCI LADIES — GREEN & BLACK',
-    subtitle: 'Available in White, Gold, Green, and Black dial variations.',
-    movement: 'Swiss Made • Ladies Size • Diamond Bezel',
-    price: '₹5,600',
-    priceAED: 'AED 249',
-    link: '/watches/prod-gucci-ladies?color=Green'
-  },
-  {
-    id: 'slide-5',
+    id: 'slide-3',
     image: '/watches/gucci-twotone-white.jpg',
-    category: 'SWISS MADE • LADIES SIZE',
-    title: 'GUCCI TWO-TONE — WHITE & GOLD',
-    subtitle: 'Two-tone steel & gold bracelet with diamond bezel and 4 dial finishes.',
-    movement: 'Swiss Made • Ladies Size • White, Gold, Green, Black',
-    price: '₹5,600',
-    priceAED: 'AED 249',
-    link: '/watches/prod-gucci-ladies-twotone?color=White'
-  },
-  {
-    id: 'slide-6',
-    image: '/watches/gucci-silver-blue.jpg',
-    category: 'SWISS MADE • LADIES SIZE',
-    title: 'GUCCI SILVER STEEL — BLUE & WHITE',
-    subtitle: 'Brushed silver steel bracelet with diamond bezel in White, Blue, Green, and Black.',
+    category: 'LADIES WATCHES • TWO-TONE',
+    title: 'GUCCI LADIES — TWO-TONE EDITION',
+    subtitle: 'Brushed steel & gold-tone link bracelet with diamond bezel and GG motif dial.',
     movement: 'Swiss Made • Ladies Size • 4 Dial Finishes',
     price: '₹5,600',
     priceAED: 'AED 249',
-    link: '/watches/prod-gucci-ladies-silver?color=Blue'
+    link: '/watches/prod-gucci-ladies-twotone'
+  },
+  {
+    id: 'slide-4',
+    image: '/watches/gucci-silver-blue.jpg',
+    category: 'LADIES WATCHES • SILVER STEEL',
+    title: 'GUCCI LADIES — SILVER STEEL',
+    subtitle: 'Brushed silver stainless steel bracelet with diamond bezel and GG motif dial.',
+    movement: 'Swiss Made • Ladies Size • 4 Dial Finishes',
+    price: '₹5,600',
+    priceAED: 'AED 249',
+    link: '/watches/prod-gucci-ladies-silver'
   }
 ];
 

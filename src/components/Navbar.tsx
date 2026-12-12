@@ -3,7 +3,6 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
   Heart,
-  ShoppingBag,
   Menu,
   X,
   ChevronDown,
@@ -14,7 +13,6 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { getWhatsAppContact } from '../utils/whatsapp';
@@ -23,7 +21,6 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { products, setFilters } = useShop();
-  const { totalItemsCount, setIsCartDrawerOpen } = useCart();
   const { wishlistIds } = useWishlist();
   const { country, setRegion, setIsRegionModalOpen } = useCurrency();
   const whatsappContact = getWhatsAppContact(country);
@@ -217,18 +214,6 @@ export const Navbar: React.FC = () => {
                 </span>
               )}
             </Link>
-
-            {/* Shopping Bag */}
-            <button
-              onClick={() => setIsCartDrawerOpen(true)}
-              className="relative flex items-center space-x-2 py-2 px-3.5 rounded-full bg-[#111111] text-white hover:bg-black transition shadow-xs font-bold"
-              aria-label="Open Shopping Bag"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span className="text-xs font-bold font-mono">
-                {totalItemsCount}
-              </span>
-            </button>
           </div>
         </div>
 

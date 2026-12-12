@@ -8,7 +8,6 @@ import { CurrencyProvider, useCurrency } from './context/CurrencyContext';
 
 import { Navbar } from './components/Navbar';
 import { CategoryBar } from './components/CategoryBar';
-import { CartDrawer } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { VelmiraIntroLoader } from './components/VelmiraIntroLoader';
@@ -18,7 +17,6 @@ import { TiltedVerticalMarquee } from './components/TiltedVerticalMarquee';
 import { HomePage } from './pages/HomePage';
 import { ProductListingPage } from './pages/ProductListingPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
 import { CustomerDashboardPage } from './pages/CustomerDashboardPage';
@@ -108,7 +106,6 @@ const AppLayout: React.FC = () => {
           <Route path="/products" element={<ProductListingPage />} />
           <Route path="/products/:id" element={<ProductDetailPage />} />
           <Route path="/collections" element={<ProductListingPage />} />
-          <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/order-confirmation/:id" element={<OrderConfirmationPage />} />
           <Route path="/dashboard" element={<CustomerDashboardPage />} />
@@ -117,7 +114,6 @@ const AppLayout: React.FC = () => {
         </Routes>
       </main>
 
-      <CartDrawer />
       {!isCheckout && <Footer />}
       {!isCheckout && !isAdmin && <MobileBottomNav />}
     </div>

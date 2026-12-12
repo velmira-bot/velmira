@@ -10,45 +10,31 @@ export const HomePage: React.FC = () => {
   const { products } = useShop();
   const { country } = useCurrency();
 
-  // Watch Categories featuring EBEL 25mm Silver & Gold
+  // Watch Categories featuring all 4 segments
   const categoriesList = [
     {
-      name: "EBEL 25mm — Silver",
-      categoryKey: "Women's Watches",
-      subtitle: "Two-Tone Silver & Gold Wave Bracelet",
+      name: "EBEL Sport Classic 25mm",
+      categoryKey: "Luxury Watches",
+      subtitle: "Silver & Gold Wave Bracelet",
       image: "/watches/ebel-25mm-silver.jpg",
-      tag: "SILVER EDITION"
+      tag: "AED 449"
     },
     {
-      name: "EBEL 25mm — Gold",
-      categoryKey: "Women's Watches",
-      subtitle: "Full Gold Brushed Wave Bracelet",
-      image: "/watches/ebel-25mm-gold.jpg",
-      tag: "GOLD EDITION"
-    },
-    {
-      name: "GUCCI Ladies — White & Gold",
+      name: "GUCCI Ladies — Gold",
       categoryKey: "Women's Watches",
       subtitle: "Diamond Bezel • White, Gold, Green & Black",
       image: "/watches/gucci-ladies-white.jpg",
       tag: "AED 249"
     },
     {
-      name: "GUCCI Ladies — Green & Black",
-      categoryKey: "Women's Watches",
-      subtitle: "Signature GG Motif Dial Collection",
-      image: "/watches/gucci-ladies-green.jpg",
-      tag: "4 COLOURS"
-    },
-    {
-      name: "GUCCI Two-Tone — Ladies",
+      name: "GUCCI Ladies — Two-Tone",
       categoryKey: "Women's Watches",
       subtitle: "Two-Tone Bracelet • White, Gold, Green & Black",
       image: "/watches/gucci-twotone-white.jpg",
       tag: "AED 249"
     },
     {
-      name: "GUCCI Silver Steel — Ladies",
+      name: "GUCCI Ladies — Silver Steel",
       categoryKey: "Women's Watches",
       subtitle: "Silver Bracelet • White, Blue, Green & Black",
       image: "/watches/gucci-silver-blue.jpg",
