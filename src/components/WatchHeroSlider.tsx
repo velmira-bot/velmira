@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { useCurrency } from '../context/CurrencyContext';
 
 export interface WatchSlide {
   id: string;
@@ -22,8 +23,8 @@ export const WATCH_SLIDES: WatchSlide[] = [
     title: 'EBEL SPORT CLASSIC — SILVER & GOLD',
     subtitle: 'Mother-of-pearl diamond dial with signature two-tone brushed wave-link bracelet.',
     movement: 'Swiss Luxury Quartz • 25mm Diamond Bezel',
-    price: '₹14,999',
-    priceAED: 'AED 660',
+    price: '₹10,100',
+    priceAED: 'AED 449',
     link: '/watches/prod-ebel-25mm?color=Silver'
   },
   {
@@ -33,13 +34,14 @@ export const WATCH_SLIDES: WatchSlide[] = [
     title: 'EBEL SPORT CLASSIC — FULL GOLD',
     subtitle: 'Luminous mother-of-pearl diamond dial framed in full gold brushed wave-link steel.',
     movement: 'Swiss Luxury Quartz • 25mm Diamond Bezel',
-    price: '₹14,999',
-    priceAED: 'AED 660',
+    price: '₹10,100',
+    priceAED: 'AED 449',
     link: '/watches/prod-ebel-25mm?color=Gold'
   }
 ];
 
 export const WatchHeroSlider: React.FC = () => {
+  const { currency } = useCurrency();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -169,7 +171,7 @@ export const WatchHeroSlider: React.FC = () => {
             </div>
             <div className="border-l border-neutral-200 pl-3 shrink-0 flex items-center space-x-2">
               <span className="text-xs sm:text-sm font-mono font-bold text-[#111111]">
-                {current.price}
+                {currency === 'AED' ? current.priceAED : current.price}
               </span>
               <Link
                 to={current.link}
