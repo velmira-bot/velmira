@@ -5,7 +5,7 @@ const API_BASE = '/api';
 
 // Local storage keys for resilience & fallback
 const LS_KEYS = {
-  PRODUCTS: 'velmira_products_cache',
+  PRODUCTS: 'velmira_products_cache_v2',
   ORDERS: 'velmira_orders_cache',
   COUPONS: 'velmira_coupons_cache',
   WISHLIST: 'velmira_wishlist_cache',
@@ -77,7 +77,7 @@ export const apiService = {
       sizes: product.sizes && product.sizes.length > 0 ? product.sizes : ['Free Size'],
       colors: product.colors && product.colors.length > 0 ? product.colors : [{ name: 'Classic Gold', hex: '#D4AF37' }],
       images: product.images && product.images.length > 0 ? product.images : [
-        '/watches/seiko-collection-vault.jpg'
+        '/watches/ebel-25mm-silver.jpg'
       ],
       specifications: product.specifications || {},
     } as Product;

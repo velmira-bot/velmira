@@ -17,80 +17,25 @@ export interface WatchSlide {
 export const WATCH_SLIDES: WatchSlide[] = [
   {
     id: 'slide-1',
-    image: '/watches/seiko-collection-vault.jpg',
-    category: "COLLECTOR'S VAULT",
-    title: 'THE MECHANICAL CALIBRE SUITE',
-    subtitle: 'Triple sunburst emerald, cyan & ivory dials encased in solid brushed 316L steel.',
-    movement: '21-Jewel Automatic • Day-Date Complication',
+    image: '/watches/ebel-25mm-silver.jpg',
+    category: 'SWISS MADE • 25MM',
+    title: 'EBEL SPORT CLASSIC — SILVER & GOLD',
+    subtitle: 'Mother-of-pearl diamond dial with signature two-tone brushed wave-link bracelet.',
+    movement: 'Swiss Luxury Quartz • 25mm Diamond Bezel',
     price: '₹14,999',
     priceAED: 'AED 660',
-    link: '/watches/prod-w1'
+    link: '/watches/prod-ebel-25mm?color=Silver'
   },
   {
     id: 'slide-2',
-    image: '/watches/cartier-boutique-display.jpg',
-    category: 'HAUTE HORLOGERIE',
-    title: 'SANTOS GEOMETRIC BOUTIQUE',
-    subtitle: 'Classic Roman indices with sapphire cabochon crown and deployant bracelet.',
-    movement: 'Bespoke Mechanical Calibre • Dual-Tone Steel',
-    price: '₹24,999',
-    priceAED: 'AED 1,090',
-    link: '/watches/prod-w3'
-  },
-  {
-    id: 'slide-3',
-    image: '/watches/hublot-chrono-lounge.jpg',
-    category: 'GRAND COMPLICATION',
-    title: 'TITANIUM CHRONO & FLUTED BEZEL',
-    subtitle: 'Skeleton exhibition dials with hand saddle-stitched calfskin leather.',
-    movement: 'High-Beat Chrono-Monopusher • Coin-Edge Bezel',
-    price: '₹28,500',
-    priceAED: 'AED 1,250',
-    link: '/watches/prod-w4'
-  },
-  {
-    id: 'slide-4',
-    image: '/watches/tissot-silver-chronograph.jpg',
-    category: 'SWISS CHRONOMETER',
-    title: 'SILVER SUNBURST TACHYMÈTRE',
-    subtitle: 'Triple chronometer subdials with hand-finished cognac alligator leather.',
-    movement: 'Certified Tachymètre Chronometer • Sapphire Glass',
-    price: '₹18,999',
-    priceAED: 'AED 830',
-    link: '/watches/prod-w5'
-  },
-  {
-    id: 'slide-5',
-    image: '/watches/emerald-purple-automatic.jpg',
-    category: 'ROYAL CALIBRE',
-    title: 'SUNBURST EMERALD & AMETHYST',
-    subtitle: '21-jewel self-winding rotor with bilingual day-date complications.',
-    movement: 'Radial Sunburst Calibre • Gold Baton Indices',
-    price: '₹13,499',
-    priceAED: 'AED 590',
-    link: '/watches/prod-w2'
-  },
-  {
-    id: 'slide-6',
-    image: '/watches/vintage-silver-digital.jpg',
-    category: 'ARCHIVE CLASSIC',
-    title: 'HERITAGE STEEL DIGITAL & ANA-DIGI',
-    subtitle: 'Architectural geometry in full surgical grade 316L stainless steel.',
-    movement: 'Retrograde Dual-Time Quartz • Luminescent Panel',
-    price: '₹7,999',
-    priceAED: 'AED 350',
-    link: '/watches/prod-w6'
-  },
-  {
-    id: 'slide-7',
-    image: '/watches/horology-atelier-vintage.jpg',
-    category: 'VINTAGE ATELIER',
-    title: 'HAND-RESTORED TIMEPIECE VAULT',
-    subtitle: 'Hand-calibrated antique escapements and timeless chronometric precision.',
-    movement: 'Master Restorations • Laser-Engraved Serial',
-    price: '₹16,500',
-    priceAED: 'AED 720',
-    link: '/watches/prod-w7'
+    image: '/watches/ebel-25mm-gold.jpg',
+    category: 'SWISS MADE • 25MM',
+    title: 'EBEL SPORT CLASSIC — FULL GOLD',
+    subtitle: 'Luminous mother-of-pearl diamond dial framed in full gold brushed wave-link steel.',
+    movement: 'Swiss Luxury Quartz • 25mm Diamond Bezel',
+    price: '₹14,999',
+    priceAED: 'AED 660',
+    link: '/watches/prod-ebel-25mm?color=Gold'
   }
 ];
 

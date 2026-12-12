@@ -20,6 +20,7 @@ export type CountryType = 'India' | 'UAE';
 export interface ProductColor {
   name: string;
   hex: string;
+  image?: string;
 }
 
 export interface Review {

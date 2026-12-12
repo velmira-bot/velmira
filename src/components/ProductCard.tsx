@@ -15,10 +15,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { formatPrice, currency } = useCurrency();
   const [isHovered, setIsHovered] = useState(false);
+  const [selectedColorIdx, setSelectedColorIdx] = useState<number>(0);
   const inWish = isInWishlist(product.id);
 
-  const primaryImage = product.images[0];
-  const secondaryImage = product.images[1] || product.images[0];
+  const activeColor = product.colors?.[selectedColorIdx];
+  const primaryImage = activeColor?.image || product.images[0];
+  const secondaryImage = product.images[1] || primaryImage;
+  const productUrl = activeColor ? `/products/${product.id}?color=${encodeURIComponent(activeColor.name)}` : `/products/${product.id}`;
 
   const handleWhatsAppOrder = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -26,7 +29,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     openDirectProductWhatsApp(
       product,
       product.sizes[0] || 'Standard',
-      product.colors[0]?.name || 'Standard',
+      activeColor?.name || 'Standard',
       currency
     );
   };
@@ -44,9 +47,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Product Image Frame */}
-      <Link to={`/products/${product.id}`} className="relative block aspect-[4/5] overflow-hidden bg-[#FBFBFB]">
+      <Link to={productUrl} className="relative block aspect-[4/5] overflow-hidden bg-[#FBFBFB]">
         <img
-          src={isHovered ? secondaryImage : primaryImage}
+          src={isHovered && !activeColor?.image ? secondaryImage : primaryImage}
           alt={product.name}
           className="w-full h-full object-cover object-center filter contrast-[1.02] transition-transform duration-700 ease-out group-hover:scale-106"
           loading="lazy"
@@ -101,7 +104,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </div>
 
           {/* Product Name */}
-          <Link to={`/products/${product.id}`} className="block">
+          <Link to={productUrl} className="block">
             <h3 className="font-serif text-xs sm:text-sm font-bold text-[#111111] line-clamp-1 hover:text-neutral-600 transition-colors tracking-tight leading-snug">
               {product.name}
             </h3>
@@ -109,14 +112,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           {/* Available Colors Swatches */}
           {product.colors && product.colors.length > 0 && (
-            <div className="flex items-center space-x-1.5 mt-2">
+            <div className="flex items-center space-x-2 mt-2">
               {product.colors.slice(0, 4).map((c, idx) => (
-                <span
+                <button
                   key={idx}
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedColorIdx(idx);
+                  }}
                   title={c.name}
-                  className="w-2.5 h-2.5 rounded-full border border-neutral-300 transition-transform hover:scale-125"
-                  style={{ backgroundColor: c.hex }}
-                />
+                  className={`flex items-center space-x-1 px-1.5 py-0.5 border text-[9px] font-medium transition ${
+                    selectedColorIdx === idx
+                      ? 'border-[#111111] bg-[#111111] text-white'
+                      : 'border-neutral-200 bg-white text-[#111111] hover:border-black'
+                  }`}
+                >
+                  <span
+                    className="w-2 h-2 rounded-full border border-neutral-300 shrink-0"
+                    style={{ backgroundColor: c.hex }}
+                  />
+                  <span>{c.name}</span>
+                </button>
               ))}
               {product.colors.length > 4 && (
                 <span className="text-[8px] text-[#71717A] font-mono">
@@ -155,7 +173,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </button>
 
             <Link
-              to={`/products/${product.id}`}
+              to={productUrl}
               className="flex-1 py-1.5 bg-[#111111] text-white hover:bg-black transition text-[9px] font-bold uppercase tracking-widest font-sans inline-flex items-center justify-center space-x-1"
             >
               <span>View</span>

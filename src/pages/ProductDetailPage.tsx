@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
 import {
   Star,
   Heart,
@@ -23,6 +23,7 @@ import { openDirectProductWhatsApp } from '../utils/whatsapp';
 
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { products, getReviewsForProduct, submitReview } = useShop();
   const { addToCart } = useCart();
@@ -39,11 +40,31 @@ export const ProductDetailPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (product) {
-      setActiveImageIndex(0);
-      setSelectedSize(product.sizes[0] || '40mm');
-      setSelectedColor(product.colors[0]?.name || 'Standard');
+      const requestedColor = searchParams.get('color');
+      const matchedColorIndex = requestedColor
+        ? product.colors.findIndex(c => c.name.toLowerCase() === requestedColor.toLowerCase())
+        : -1;
+      const initialColor =
+        matchedColorIndex >= 0
+          ? product.colors[matchedColorIndex].name
+          : product.colors[0]?.name || 'Standard';
+
+      let initialImgIndex = 0;
+      if (matchedColorIndex >= 0) {
+        const colorImg = product.colors[matchedColorIndex].image;
+        if (colorImg) {
+          const idxInImages = product.images.indexOf(colorImg);
+          initialImgIndex = idxInImages >= 0 ? idxInImages : matchedColorIndex;
+        } else if (matchedColorIndex < product.images.length) {
+          initialImgIndex = matchedColorIndex;
+        }
+      }
+
+      setActiveImageIndex(initialImgIndex);
+      setSelectedSize(product.sizes[0] || '25mm');
+      setSelectedColor(initialColor);
     }
-  }, [id, product]);
+  }, [id, product, searchParams]);
 
   if (!product) {
     return (
@@ -207,6 +228,45 @@ export const ProductDetailPage: React.FC = () => {
                     <span className="font-bold text-[#111111]">{product.strapMaterial || '316L Brushed Steel / Alligator'}</span>
                   </div>
                 </div>
+
+                {/* Colour Option (Gold / Silver) */}
+                {product.colors && product.colors.length > 0 && (
+                  <div className="mt-5">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-bold text-[#111111] uppercase tracking-wider">
+                        Colour: <span className="text-[#71717A] font-semibold">{selectedColor}</span>
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {product.colors.map((col, idx) => (
+                        <button
+                          key={col.name}
+                          type="button"
+                          onClick={() => {
+                            setSelectedColor(col.name);
+                            if (col.image) {
+                              const imgIdx = product.images.indexOf(col.image);
+                              if (imgIdx >= 0) setActiveImageIndex(imgIdx);
+                            } else if (idx < product.images.length) {
+                              setActiveImageIndex(idx);
+                            }
+                          }}
+                          className={`flex items-center space-x-2 px-4 py-2 border text-xs font-medium transition ${
+                            selectedColor === col.name
+                              ? 'border-[#111111] bg-[#111111] text-white font-semibold'
+                              : 'border-neutral-200 text-[#111111] hover:border-black bg-white'
+                          }`}
+                        >
+                          <span
+                            className="w-3.5 h-3.5 rounded-full border border-neutral-300 shrink-0"
+                            style={{ backgroundColor: col.hex }}
+                          />
+                          <span>{col.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Action Buttons: Buy Now & WhatsApp Concierge */}
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">

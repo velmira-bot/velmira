@@ -119,9 +119,9 @@ export const AdminDashboardPage: React.FC = () => {
     setFormOriginalPrice(24999);
     setFormDiscountedPrice(18999);
     setFormStock(15);
-    setFormSizes('40mm, 42mm');
-    setFormColors('Silver, Noir Black');
-    setFormImageUrl('/watches/seiko-collection-vault.jpg');
+    setFormSizes('25mm');
+    setFormColors('Silver, Gold');
+    setFormImageUrl('/watches/ebel-25mm-silver.jpg');
     setFormDescription('Precision engineered Swiss mechanical movement with sapphire crystal and hand-finished indices.');
     setFormIsFeatured(true);
     setFormIsNewArrival(true);
@@ -217,7 +217,7 @@ export const AdminDashboardPage: React.FC = () => {
       stock: Number(formStock),
       sizes: parsedSizes.length > 0 ? parsedSizes : ['40mm'],
       colors: parsedColors.length > 0 ? parsedColors : [{ name: 'Silver', hex: '#C0C0C0' }],
-      images: [formImageUrl || '/watches/seiko-collection-vault.jpg'],
+      images: [formImageUrl || '/watches/ebel-25mm-silver.jpg'],
       description: formDescription,
       fabric: `${formCaseMaterial} / ${formStrapMaterial}`,
       fit: 'Precision Butterfly Deployant Clasp',
@@ -974,7 +974,7 @@ export const AdminDashboardPage: React.FC = () => {
                   required
                   value={formImageUrl}
                   onChange={e => setFormImageUrl(e.target.value)}
-                  placeholder="/watches/seiko-collection-vault.jpg"
+                  placeholder="/watches/ebel-25mm-silver.jpg"
                   className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black font-mono text-xs"
                 />
 
@@ -985,13 +985,8 @@ export const AdminDashboardPage: React.FC = () => {
                   </span>
                   <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
                     {[
-                      { name: 'Seiko Vault', url: '/watches/seiko-collection-vault.jpg' },
-                      { name: 'Emerald & Purple', url: '/watches/emerald-purple-automatic.jpg' },
-                      { name: 'Cartier Santos', url: '/watches/cartier-boutique-display.jpg' },
-                      { name: 'Hublot Lounge', url: '/watches/hublot-chrono-lounge.jpg' },
-                      { name: 'Tissot Silver', url: '/watches/tissot-silver-chronograph.jpg' },
-                      { name: 'Vintage Casio', url: '/watches/vintage-silver-digital.jpg' },
-                      { name: 'Atelier Vintage', url: '/watches/horology-atelier-vintage.jpg' },
+                      { name: 'EBEL Silver', url: '/watches/ebel-25mm-silver.jpg' },
+                      { name: 'EBEL Gold', url: '/watches/ebel-25mm-gold.jpg' },
                     ].map((preset, pIdx) => (
                       <button
                         key={pIdx}

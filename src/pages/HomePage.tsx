@@ -10,49 +10,21 @@ export const HomePage: React.FC = () => {
   const { products } = useShop();
   const { country } = useCurrency();
 
-  // Watch Categories featuring user photos and horology collections
+  // Watch Categories featuring EBEL 25mm Silver & Gold
   const categoriesList = [
     {
-      name: "Men's Watches",
-      categoryKey: "Men's Watches",
-      subtitle: "Mechanical Calibres & Day-Date Suiting",
-      image: "/watches/seiko-collection-vault.jpg",
-      tag: "FLAGSHIP SUITE"
+      name: "EBEL 25mm — Silver",
+      categoryKey: "Women's Watches",
+      subtitle: "Two-Tone Silver & Gold Wave Bracelet",
+      image: "/watches/ebel-25mm-silver.jpg",
+      tag: "SILVER EDITION"
     },
     {
-      name: "Luxury Watches",
-      categoryKey: "Luxury Watches",
-      subtitle: "Haute Horlogerie & Roman Dial Editions",
-      image: "/watches/cartier-boutique-display.jpg",
-      tag: "HAUTE HORLOGERIE"
-    },
-    {
-      name: "Classic Chronographs",
-      categoryKey: "Classic Watches",
-      subtitle: "Silver Sunburst & Cognac Alligator Leather",
-      image: "/watches/tissot-silver-chronograph.jpg",
-      tag: "TACHYMÈTRE"
-    },
-    {
-      name: "Grand Complications",
-      categoryKey: "Luxury Watches",
-      subtitle: "Titanium Monopushers & Fluted Steel",
-      image: "/watches/hublot-chrono-lounge.jpg",
-      tag: "LIMITED ALLOCATION"
-    },
-    {
-      name: "Sunburst Jewel Dials",
-      categoryKey: "Men's Watches",
-      subtitle: "Emerald Green & Amethyst Purple Calibres",
-      image: "/watches/emerald-purple-automatic.jpg",
-      tag: "SUNBURST RADIAL"
-    },
-    {
-      name: "Minimalist Steel",
-      categoryKey: "Minimal Watches",
-      subtitle: "316L Brushed Steel Digital & Ana-Digi",
-      image: "/watches/vintage-silver-digital.jpg",
-      tag: "ARCHIVE CLASSIC"
+      name: "EBEL 25mm — Gold",
+      categoryKey: "Women's Watches",
+      subtitle: "Full Gold Brushed Wave Bracelet",
+      image: "/watches/ebel-25mm-gold.jpg",
+      tag: "GOLD EDITION"
     }
   ];
 
