@@ -46,6 +46,13 @@ export const HomePage: React.FC = () => {
       subtitle: "Two-Tone Bracelet • White, Gold, Green & Black",
       image: "/watches/gucci-twotone-white.jpg",
       tag: "AED 249"
+    },
+    {
+      name: "GUCCI Silver Steel — Ladies",
+      categoryKey: "Women's Watches",
+      subtitle: "Silver Bracelet • White, Blue, Green & Black",
+      image: "/watches/gucci-silver-blue.jpg",
+      tag: "AED 249"
     }
   ];
 

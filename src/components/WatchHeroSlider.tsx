@@ -70,6 +70,17 @@ export const WATCH_SLIDES: WatchSlide[] = [
     price: '₹5,600',
     priceAED: 'AED 249',
     link: '/watches/prod-gucci-ladies-twotone?color=White'
+  },
+  {
+    id: 'slide-6',
+    image: '/watches/gucci-silver-blue.jpg',
+    category: 'SWISS MADE • LADIES SIZE',
+    title: 'GUCCI SILVER STEEL — BLUE & WHITE',
+    subtitle: 'Brushed silver steel bracelet with diamond bezel in White, Blue, Green, and Black.',
+    movement: 'Swiss Made • Ladies Size • 4 Dial Finishes',
+    price: '₹5,600',
+    priceAED: 'AED 249',
+    link: '/watches/prod-gucci-ladies-silver?color=Blue'
   }
 ];
 

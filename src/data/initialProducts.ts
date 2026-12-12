@@ -161,6 +161,61 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Water Resistance': '3 ATM'
     },
     createdAt: '2026-12-12T22:20:00Z'
+  },
+  {
+    id: 'prod-gucci-ladies-silver',
+    name: 'GUCCI Ladies Size Silver Steel Diamond Bezel Watch',
+    brand: 'GUCCI',
+    category: "Women's Watches",
+    subcategory: 'Swiss Luxury Quartz',
+    originalPrice: 11200,
+    discountedPrice: 5600,
+    originalPriceAED: 499,
+    priceAED: 249,
+    discountPercentage: 50,
+    rating: 4.9,
+    ratingCount: 175,
+    reviewCount: 0,
+    images: [
+      '/watches/gucci-silver-white.jpg',
+      '/watches/gucci-silver-blue.jpg',
+      '/watches/gucci-silver-green.jpg',
+      '/watches/gucci-silver-black.jpg'
+    ],
+    sizes: ['Ladies Size'],
+    colors: [
+      { name: 'White', hex: '#F7F7F5', image: '/watches/gucci-silver-white.jpg' },
+      { name: 'Blue', hex: '#2B5B84', image: '/watches/gucci-silver-blue.jpg' },
+      { name: 'Green', hex: '#4B6435', image: '/watches/gucci-silver-green.jpg' },
+      { name: 'Black', hex: '#1A1A1A', image: '/watches/gucci-silver-black.jpg' }
+    ],
+    stock: 25,
+    isFeatured: true,
+    isTrending: true,
+    isBestSeller: true,
+    isNewArrival: true,
+    isTopDeal: true,
+    description:
+      'Sleek GUCCI Ladies Size timepiece crafted in brushed silver stainless steel with a diamond-set bezel and signature horizontal-ribbed GG motif dial. Available in White, Blue, Green, and Black dial finishes.',
+    watchType: 'Swiss Made • Ladies Size',
+    dialColor: 'White / Blue / Green / Black',
+    strapMaterial: 'Brushed Silver Stainless Steel Bracelet',
+    caseMaterial: 'Brushed Steel Case • Diamond-Set Bezel',
+    availability: 'In Stock (Ships in 24 Hours)',
+    fabric: '316L Stainless Steel, Sapphire Crystal',
+    fit: 'Ladies Size • Integrated Butterfly Clasp',
+    pattern: 'Signature GG Motif Dial with Crystal Bezel',
+    occasion: 'Luxury Everyday Wear & Evening Formals',
+    care: 'Wipe with soft microfiber cloth after wear.',
+    specifications: {
+      'Brand': 'GUCCI (Swiss Made)',
+      'Size': 'Ladies Size',
+      'Dial Options': 'White, Blue, Green, Black',
+      'Bezel': 'Diamond-Set Bezel',
+      'Bracelet': 'Brushed Silver Steel Link Bracelet with GUCCI Clasp',
+      'Water Resistance': '5 ATM'
+    },
+    createdAt: '2026-12-12T22:22:00Z'
   }
 ];
 
