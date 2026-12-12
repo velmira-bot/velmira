@@ -110,18 +110,18 @@ export const ProductDetailPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="bg-white border border-neutral-200 p-6 sm:p-8 shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 pt-0 sm:pt-8">
+        <div className="bg-white border-y sm:border border-neutral-200 p-0 sm:p-8 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
             {/* LEFT: Image Gallery (6 cols) */}
-            <div className="lg:col-span-6 flex flex-col-reverse sm:flex-row gap-4">
+            <div className="lg:col-span-6 flex flex-col-reverse sm:flex-row gap-3 sm:gap-4">
               {/* Thumbnails */}
-              <div className="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-y-auto sm:w-20 shrink-0 scrollbar-none">
+              <div className="flex sm:flex-col gap-2.5 sm:gap-3 px-4 sm:px-0 overflow-x-auto sm:overflow-y-auto sm:w-20 shrink-0 scrollbar-none">
                 {product.images.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative w-16 h-20 sm:w-20 sm:h-24 overflow-hidden border transition shrink-0 ${
+                    className={`relative w-16 h-16 sm:w-20 sm:h-24 overflow-hidden border transition shrink-0 ${
                       activeImageIndex === idx
                         ? 'border-[#111111] ring-1 ring-[#111111]'
                         : 'border-neutral-200 hover:border-neutral-400 opacity-70 hover:opacity-100'
@@ -133,7 +133,7 @@ export const ProductDetailPage: React.FC = () => {
               </div>
 
               {/* Main Image Frame with Zoom */}
-              <div className="flex-1 relative aspect-[3/4] overflow-hidden bg-[#F8F9FA] border border-neutral-200 group">
+              <div className="flex-1 relative aspect-[4/3] sm:aspect-square lg:aspect-[4/5] overflow-hidden bg-[#F8F9FA] sm:border border-neutral-200 group">
                 <img
                   src={product.images[activeImageIndex] || product.images[0]}
                   alt={product.name}
@@ -168,7 +168,7 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* RIGHT: Product Info & Purchase Controls (6 cols) */}
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-6 px-4 pb-6 sm:px-0 sm:pb-0">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold font-mono text-neutral-800 tracking-widest uppercase">

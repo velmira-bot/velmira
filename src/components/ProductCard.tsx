@@ -47,7 +47,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Product Image Frame */}
-      <Link to={productUrl} className="relative block aspect-[4/5] overflow-hidden bg-[#FBFBFB]">
+      <Link to={productUrl} className="relative block aspect-[4/3] sm:aspect-[4/5] overflow-hidden bg-[#FBFBFB]">
         <img
           src={isHovered && !activeColor?.image ? secondaryImage : primaryImage}
           alt={product.name}

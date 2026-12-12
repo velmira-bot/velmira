@@ -125,7 +125,7 @@ export const WatchHeroSlider: React.FC = () => {
 
   return (
     <section 
-      className="relative w-full h-[80vh] sm:h-[86vh] lg:h-[90vh] bg-white overflow-hidden border-b border-neutral-200 select-none group"
+      className="relative w-full h-[320px] xs:h-[360px] sm:h-[86vh] lg:h-[90vh] bg-white overflow-hidden border-b border-neutral-200 select-none group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Haute Horlogerie Hero Showcase"
@@ -185,7 +185,7 @@ export const WatchHeroSlider: React.FC = () => {
       </div>
 
       {/* Floating Haute Horlogerie Badges (Minimal, Discreet & Editorial) */}
-      <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-8 lg:px-12 flex flex-col justify-between py-6 sm:py-8 pointer-events-none">
+      <div className="relative z-20 max-w-7xl mx-auto h-full px-3 sm:px-8 lg:px-12 flex flex-col justify-between py-3 sm:py-8 pointer-events-none">
         
         {/* Top Minimal Track Pill */}
         <div className="flex items-center justify-between text-[11px] font-mono tracking-widest pointer-events-auto">
