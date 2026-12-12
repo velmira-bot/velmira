@@ -163,21 +163,7 @@ export const WatchHeroSlider: React.FC = () => {
       </div>
 
       {/* Floating Haute Horlogerie Badges (Minimal, Discreet & Editorial) */}
-      <div className="relative z-20 max-w-7xl mx-auto h-full px-3 sm:px-8 lg:px-12 flex flex-col justify-between py-3 sm:py-8 pointer-events-none">
-        
-        {/* Top Minimal Track Pill */}
-        <div className="flex items-center justify-between text-[11px] font-mono tracking-widest pointer-events-auto">
-          <div className="inline-flex items-center space-x-2 bg-white/90 backdrop-blur-md px-3.5 py-1.5 border border-neutral-200/90 shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#111111] animate-pulse" />
-            <span className="uppercase text-[9px] font-bold tracking-[0.25em] text-[#111111]">
-              VELMIRA ATELIER • {current.category}
-            </span>
-          </div>
-
-          <div className="bg-white/90 backdrop-blur-md px-3 py-1.5 border border-neutral-200/90 text-[10px] font-mono font-semibold text-neutral-800 shadow-xs">
-            0{currentIndex + 1} / 0{totalSlides}
-          </div>
-        </div>
+      <div className="relative z-20 max-w-7xl mx-auto h-full px-3 sm:px-8 lg:px-12 flex flex-col justify-end py-3 sm:py-8 pointer-events-none">
 
         {/* Bottom Floating Minimal Bar (Sleek, Translucent & Never Obstructing the Watch) */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pointer-events-auto">

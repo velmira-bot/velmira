@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
-  Heart,
   Menu,
   X,
   ChevronDown,
@@ -13,7 +12,6 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { useWishlist } from '../context/WishlistContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { getWhatsAppContact } from '../utils/whatsapp';
 
@@ -21,7 +19,6 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { products, setFilters } = useShop();
-  const { wishlistIds } = useWishlist();
   const { country, setRegion, setIsRegionModalOpen } = useCurrency();
   const whatsappContact = getWhatsAppContact(country);
 
@@ -188,7 +185,7 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right: Icons (Search, Wishlist, Bag) */}
+          {/* Right: Icons (Search) */}
           <div className="flex items-center space-x-3 sm:space-x-4">
             {/* Search Toggle */}
             <button
@@ -199,21 +196,6 @@ export const Navbar: React.FC = () => {
             >
               <Search className="w-5 h-5" />
             </button>
-
-            {/* Wishlist */}
-            <Link
-              to="/watches"
-              className="relative p-2 text-[#111111] hover:text-black transition rounded-full hover:bg-neutral-100"
-              aria-label="Wishlist"
-              title="Wishlist"
-            >
-              <Heart className="w-5 h-5" />
-              {wishlistIds.length > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#111111] text-white font-bold text-[9px] flex items-center justify-center font-mono">
-                  {wishlistIds.length}
-                </span>
-              )}
-            </Link>
           </div>
         </div>
 

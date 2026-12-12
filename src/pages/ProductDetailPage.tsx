@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
 import {
   Star,
-  Heart,
   Zap,
   ShieldCheck,
   RotateCcw,
@@ -14,7 +13,6 @@ import {
 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { useCart } from '../context/CartContext';
-import { useWishlist } from '../context/WishlistContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { PINCodeChecker } from '../components/PINCodeChecker';
 import { ProductCard } from '../components/ProductCard';
@@ -27,7 +25,6 @@ export const ProductDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const { products, getReviewsForProduct, submitReview } = useShop();
   const { addToCart } = useCart();
-  const { isInWishlist, toggleWishlist } = useWishlist();
   const { formatPrice, currency, country } = useCurrency();
 
   const product = products.find(p => p.id === id);
@@ -81,7 +78,6 @@ export const ProductDetailPage: React.FC = () => {
     );
   }
 
-  const inWish = isInWishlist(product.id);
   const relatedProducts = products
     .filter(p => (p.category === product.category || p.subcategory === product.subcategory) && p.id !== product.id)
     .slice(0, 4);
@@ -152,18 +148,6 @@ export const ProductDetailPage: React.FC = () => {
                     </span>
                   )}
                 </div>
-
-                <button
-                  onClick={() => toggleWishlist(product)}
-                  className={`absolute top-3 right-3 p-2.5 rounded-full shadow-xs transition-all border ${
-                    inWish
-                      ? 'bg-[#111111] text-white border-[#111111]'
-                      : 'bg-white/95 text-neutral-700 border-neutral-200 hover:text-black hover:border-black'
-                  }`}
-                  aria-label="Wishlist"
-                >
-                  <Heart className={`w-5 h-5 ${inWish ? 'fill-white text-white' : ''}`} />
-                </button>
               </div>
             </div>
 

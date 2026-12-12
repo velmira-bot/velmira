@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, MessageCircle, ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
+import { MessageCircle, ArrowRight } from 'lucide-react';
 import { Product } from '../types';
-import { useWishlist } from '../context/WishlistContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { openDirectProductWhatsApp } from '../utils/whatsapp';
 
@@ -12,11 +11,9 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { isInWishlist, toggleWishlist } = useWishlist();
   const { formatPrice, currency } = useCurrency();
   const [isHovered, setIsHovered] = useState(false);
   const [selectedColorIdx, setSelectedColorIdx] = useState<number>(0);
-  const inWish = isInWishlist(product.id);
 
   const activeColor = product.colors?.[selectedColorIdx];
   const primaryImage = activeColor?.image || product.images[0];
@@ -34,15 +31,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     );
   };
 
-  const handleWishlistClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleWishlist(product);
-  };
-
   return (
     <div
-      className="group relative bg-white border border-neutral-200 hover:border-black transition-all duration-300 flex flex-col justify-between shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]"
+      className="group relative bg-white border border-neutral-200 hover:border-black transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -69,19 +60,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           )}
         </div>
 
-        {/* Wishlist Icon */}
-        <button
-          onClick={handleWishlistClick}
-          aria-label="Save to Wishlist"
-          className={`absolute top-2.5 right-2.5 p-2 rounded-full transition-all duration-200 z-10 shadow-xs border ${
-            inWish
-              ? 'bg-[#111111] text-white border-[#111111]'
-              : 'bg-white/90 text-neutral-600 border-neutral-200 hover:text-black hover:border-black hover:bg-white'
-          }`}
-        >
-          <Heart className={`w-3.5 h-3.5 ${inWish ? 'fill-white text-white' : ''}`} />
-        </button>
-
         {/* Subtle quick indicator on hover */}
         <div className="absolute bottom-2 left-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:block">
           <div className="bg-white/92 backdrop-blur-md px-2.5 py-1 border border-neutral-200 text-center">
@@ -96,9 +74,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="p-3.5 sm:p-4.5 flex-1 flex flex-col justify-between bg-white border-t border-neutral-100">
         <div>
           {/* Brand & Subcategory */}
-          <div className="flex items-center justify-between mb-1.5 text-[9px] uppercase tracking-[0.2em] text-[#71717A]">
-            <span className="font-semibold text-neutral-800">{product.brand}</span>
-            <span className="truncate max-w-[120px] font-mono text-[8px] text-neutral-500">
+          <div className="flex items-center justify-between gap-1.5 mb-1.5 text-[9px] uppercase tracking-[0.2em] text-[#71717A]">
+            <span className="font-semibold text-neutral-800 shrink-0">{product.brand}</span>
+            <span className="truncate font-mono text-[8px] text-neutral-500">
               {product.subcategory || product.category}
             </span>
           </div>
@@ -112,7 +90,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           {/* Available Colors Swatches */}
           {product.colors && product.colors.length > 0 && (
-            <div className="flex items-center space-x-2 mt-2">
+            <div className="flex flex-wrap items-center gap-1.5 mt-2">
               {product.colors.slice(0, 4).map((c, idx) => (
                 <button
                   key={idx}

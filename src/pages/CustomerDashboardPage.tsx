@@ -139,18 +139,6 @@ export const CustomerDashboardPage: React.FC = () => {
             </button>
 
             <button
-              onClick={() => switchTab('wishlist')}
-              className={`shrink-0 lg:w-full flex items-center space-x-2.5 px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap transition ${
-                activeTab === 'wishlist'
-                  ? 'bg-[#111111] text-white font-bold'
-                  : 'text-[#777777] hover:bg-[#F8F8F8] hover:text-[#111111]'
-              }`}
-            >
-              <Heart className="w-4 h-4" />
-              <span>My Wishlist ({wishlistIds.length})</span>
-            </button>
-
-            <button
               onClick={() => switchTab('addresses')}
               className={`shrink-0 lg:w-full flex items-center space-x-2.5 px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap transition ${
                 activeTab === 'addresses'
