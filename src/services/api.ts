@@ -82,6 +82,10 @@ export const apiService = {
       specifications: product.specifications || {},
     } as Product;
 
+    const current = getLocal<Product[]>(LS_KEYS.PRODUCTS, INITIAL_PRODUCTS);
+    const updated = [newProduct, ...current];
+    setLocal(LS_KEYS.PRODUCTS, updated);
+
     try {
       const res = await fetch(`${API_BASE}/products`, {
         method: 'POST',
@@ -90,19 +94,25 @@ export const apiService = {
       });
       if (res.ok) {
         const json = await res.json();
-        return json.data;
+        return json.data || newProduct;
       }
     } catch {
-      // fallback
+      // fallback to local cache already saved
     }
 
-    const current = getLocal<Product[]>(LS_KEYS.PRODUCTS, INITIAL_PRODUCTS);
-    const updated = [newProduct, ...current];
-    setLocal(LS_KEYS.PRODUCTS, updated);
     return newProduct;
   },
 
   async updateProduct(id: string, updates: Partial<Product>): Promise<Product> {
+    const current = getLocal<Product[]>(LS_KEYS.PRODUCTS, INITIAL_PRODUCTS);
+    const index = current.findIndex(p => p.id === id);
+    let updatedLocal: Product | null = null;
+    if (index !== -1) {
+      updatedLocal = { ...current[index], ...updates };
+      current[index] = updatedLocal;
+      setLocal(LS_KEYS.PRODUCTS, current);
+    }
+
     try {
       const res = await fetch(`${API_BASE}/products/${id}`, {
         method: 'PUT',
@@ -111,19 +121,13 @@ export const apiService = {
       });
       if (res.ok) {
         const json = await res.json();
-        return json.data;
+        return json.data || updatedLocal!;
       }
     } catch {
       // fallback
     }
 
-    const current = getLocal<Product[]>(LS_KEYS.PRODUCTS, INITIAL_PRODUCTS);
-    const index = current.findIndex(p => p.id === id);
-    if (index !== -1) {
-      current[index] = { ...current[index], ...updates };
-      setLocal(LS_KEYS.PRODUCTS, current);
-      return current[index];
-    }
+    if (updatedLocal) return updatedLocal;
     throw new Error('Product not found');
   },
 

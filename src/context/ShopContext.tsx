@@ -200,20 +200,19 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Admin Actions
   const addProduct = async (product: Partial<Product>) => {
     const created = await apiService.addProduct(product);
-    await refreshProducts();
+    setProducts(prev => [created, ...prev.filter(p => p.id !== created.id)]);
     return created;
   };
 
   const updateProduct = async (id: string, updates: Partial<Product>) => {
     const updated = await apiService.updateProduct(id, updates);
-    await refreshProducts();
+    setProducts(prev => prev.map(p => (p.id === id ? updated : p)));
     return updated;
   };
 
   const deleteProduct = async (id: string) => {
     setProducts(prev => prev.filter(p => p.id !== id));
     const res = await apiService.deleteProduct(id);
-    await refreshProducts();
     return res;
   };
 

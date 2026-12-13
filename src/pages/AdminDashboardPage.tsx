@@ -7,10 +7,11 @@ import {
   Check,
   X,
   Upload,
-  Search
+  Search,
+  Image as ImageIcon
 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { Product, CategoryType } from '../types';
+import { Product, ProductColor, CategoryType } from '../types';
 
 export const AdminDashboardPage: React.FC = () => {
   const {
@@ -20,7 +21,6 @@ export const AdminDashboardPage: React.FC = () => {
     deleteProduct
   } = useShop();
 
-  // Search within Watch Catalog
   const [productSearch, setProductSearch] = useState('');
 
   // Product Add/Edit Modal
@@ -43,7 +43,7 @@ export const AdminDashboardPage: React.FC = () => {
     }
   };
 
-  // Form State for Watch Add / Edit (AED Pricing, No Stock)
+  // Form State for Watch Add / Edit (AED Pricing, Multiple Photos, Multiple Colours, No Stock)
   const [formName, setFormName] = useState('');
   const [formBrand, setFormBrand] = useState('VELMIRA');
   const [formCategory, setFormCategory] = useState<CategoryType>("Women's Watches");
@@ -55,8 +55,12 @@ export const AdminDashboardPage: React.FC = () => {
   const [formPriceAED, setFormPriceAED] = useState<number>(249);
   const [formOriginalPriceAED, setFormOriginalPriceAED] = useState<number>(499);
   const [formSizes, setFormSizes] = useState('Ladies Size');
-  const [formColors, setFormColors] = useState('White, Gold, Green, Black');
-  const [formImageUrl, setFormImageUrl] = useState('');
+  const [formImages, setFormImages] = useState<string[]>([]);
+  const [newImageUrlInput, setNewImageUrlInput] = useState('');
+  const [formColorVariants, setFormColorVariants] = useState<ProductColor[]>([
+    { name: 'White', hex: '#F7F7F5', image: '' },
+    { name: 'Gold', hex: '#D4AF37', image: '' }
+  ]);
   const [formDescription, setFormDescription] = useState('');
   const [formIsFeatured, setFormIsFeatured] = useState(true);
   const [formIsNewArrival, setFormIsNewArrival] = useState(true);
@@ -82,6 +86,18 @@ export const AdminDashboardPage: React.FC = () => {
       });
   }, []);
 
+  const resolveColorHex = (name: string): string => {
+    const n = name.toLowerCase();
+    if (n.includes('gold')) return '#D4AF37';
+    if (n.includes('silver')) return '#D9DCE0';
+    if (n.includes('white')) return '#F7F7F5';
+    if (n.includes('green')) return '#4B6435';
+    if (n.includes('blue')) return '#2B5B84';
+    if (n.includes('black')) return '#1A1A1A';
+    if (n.includes('rose')) return '#B76E79';
+    return '#111111';
+  };
+
   const openAddProductModal = () => {
     setEditingProductId(null);
     setFormName('');
@@ -95,8 +111,12 @@ export const AdminDashboardPage: React.FC = () => {
     setFormPriceAED(249);
     setFormOriginalPriceAED(499);
     setFormSizes('Ladies Size');
-    setFormColors('White, Gold');
-    setFormImageUrl('/watches/ebel-25mm-silver.jpg');
+    setFormImages([]);
+    setNewImageUrlInput('');
+    setFormColorVariants([
+      { name: 'White', hex: '#F7F7F5', image: '' },
+      { name: 'Gold', hex: '#D4AF37', image: '' }
+    ]);
     setFormDescription('Precision engineered Swiss luxury timepiece with sapphire crystal and signature bracelet.');
     setFormIsFeatured(true);
     setFormIsNewArrival(true);
@@ -117,8 +137,13 @@ export const AdminDashboardPage: React.FC = () => {
     setFormPriceAED(prod.priceAED || Math.round(prod.discountedPrice / 22.5));
     setFormOriginalPriceAED(prod.originalPriceAED || Math.round(prod.originalPrice / 22.5));
     setFormSizes(prod.sizes.join(', '));
-    setFormColors(prod.colors.map(c => c.name).join(', '));
-    setFormImageUrl(prod.images[0] || '');
+    setFormImages(prod.images && prod.images.length > 0 ? prod.images : []);
+    setNewImageUrlInput('');
+    setFormColorVariants(
+      prod.colors && prod.colors.length > 0
+        ? prod.colors.map(c => ({ ...c, image: c.image || '' }))
+        : [{ name: 'Silver', hex: '#D9DCE0', image: prod.images[0] || '' }]
+    );
     setFormDescription(prod.description);
     setFormIsFeatured(!!prod.isFeatured);
     setFormIsNewArrival(!!prod.isNewArrival);
@@ -126,68 +151,149 @@ export const AdminDashboardPage: React.FC = () => {
     setIsProductModalOpen(true);
   };
 
-  const handleImageFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const uploadSingleFile = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const base64Data = reader.result as string;
+        try {
+          const response = await fetch('/api/upload/cloudinary', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              image: base64Data,
+              folder: 'velmira_watches'
+            })
+          });
+
+          const data = await response.json();
+          if (data.success && data.url) {
+            resolve(data.url);
+          } else {
+            resolve(base64Data);
+          }
+        } catch {
+          resolve(base64Data);
+        }
+      };
+      reader.onerror = () => reject(new Error('Failed to read file'));
+      reader.readAsDataURL(file);
+    });
+  };
+
+  // Multi-photo upload handler
+  const handleMultipleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+
+    setIsUploadingCloudinary(true);
+    setUploadFeedback(`Uploading ${files.length} photo${files.length > 1 ? 's' : ''}...`);
+
+    try {
+      const uploadedUrls = await Promise.all(files.map(uploadSingleFile));
+      setFormImages(prev => {
+        const combined = [...prev];
+        uploadedUrls.forEach(url => {
+          if (url && !combined.includes(url)) combined.push(url);
+        });
+        return combined;
+      });
+      setUploadFeedback(`Added ${uploadedUrls.length} photo${uploadedUrls.length > 1 ? 's' : ''} successfully!`);
+    } catch (err) {
+      console.error('Image upload error:', err);
+      setUploadFeedback('Some images failed to upload.');
+    } finally {
+      setIsUploadingCloudinary(false);
+      e.target.value = '';
+    }
+  };
+
+  // Dedicated photo upload for a specific colour variant row
+  const handleColorVariantImageUpload = async (idx: number, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setIsUploadingCloudinary(true);
-    setUploadFeedback('Uploading to Cloudinary CDN...');
+    setUploadFeedback(`Uploading photo for ${formColorVariants[idx]?.name || 'colour'}...`);
 
-    const reader = new FileReader();
-    reader.onloadend = async () => {
-      const base64Data = reader.result as string;
-      try {
-        const response = await fetch('/api/upload/cloudinary', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            image: base64Data,
-            folder: 'velmira_watches'
-          })
-        });
-
-        const data = await response.json();
-        if (data.success && data.url) {
-          setFormImageUrl(data.url);
-          setUploadFeedback(`Uploaded to Cloudinary: ${data.url}`);
-        } else {
-          setFormImageUrl(base64Data);
-          setUploadFeedback('Saved locally (Cloudinary fallback)');
-        }
-      } catch (err) {
-        console.warn('Cloudinary upload error, using local data:', err);
-        setFormImageUrl(base64Data);
-        setUploadFeedback('Saved image locally');
-      } finally {
-        setIsUploadingCloudinary(false);
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      const url = await uploadSingleFile(file);
+      setFormColorVariants(prev =>
+        prev.map((c, i) => (i === idx ? { ...c, image: url } : c))
+      );
+      setFormImages(prev => (prev.includes(url) ? prev : [...prev, url]));
+      setUploadFeedback(`Uploaded photo for ${formColorVariants[idx]?.name || 'colour'}!`);
+    } catch (err) {
+      console.error('Colour photo upload error:', err);
+    } finally {
+      setIsUploadingCloudinary(false);
+      e.target.value = '';
+    }
   };
 
-  const resolveColorHex = (name: string): string => {
-    const n = name.toLowerCase();
-    if (n.includes('gold')) return '#D4AF37';
-    if (n.includes('silver')) return '#D9DCE0';
-    if (n.includes('white')) return '#F7F7F5';
-    if (n.includes('green')) return '#4B6435';
-    if (n.includes('blue')) return '#2B5B84';
-    if (n.includes('black')) return '#1A1A1A';
-    return '#111111';
+  const handleAddImageUrl = () => {
+    const trimmed = newImageUrlInput.trim();
+    if (!trimmed) return;
+    if (!formImages.includes(trimmed)) {
+      setFormImages(prev => [...prev, trimmed]);
+    }
+    setNewImageUrlInput('');
+  };
+
+  const handleRemoveImage = (urlToRemove: string) => {
+    setFormImages(prev => prev.filter(u => u !== urlToRemove));
+    setFormColorVariants(prev =>
+      prev.map(c => (c.image === urlToRemove ? { ...c, image: '' } : c))
+    );
+  };
+
+  const handleAddColorRow = () => {
+    setFormColorVariants(prev => [
+      ...prev,
+      { name: '', hex: '#111111', image: '' }
+    ]);
+  };
+
+  const handleUpdateColorRow = (idx: number, field: keyof ProductColor, value: string) => {
+    setFormColorVariants(prev =>
+      prev.map((c, i) => {
+        if (i !== idx) return c;
+        if (field === 'name') {
+          return { ...c, name: value, hex: resolveColorHex(value) };
+        }
+        return { ...c, [field]: value };
+      })
+    );
+  };
+
+  const handleRemoveColorRow = (idx: number) => {
+    setFormColorVariants(prev => prev.filter((_, i) => i !== idx));
   };
 
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const parsedSizes = formSizes.split(',').map(s => s.trim()).filter(Boolean);
-    const parsedColors = formColors
-      .split(',')
-      .map(c => c.trim())
-      .filter(Boolean)
-      .map(name => ({
-        name,
-        hex: resolveColorHex(name)
+    const cleanedColors: ProductColor[] = formColorVariants
+      .filter(c => c.name.trim())
+      .map(c => ({
+        name: c.name.trim(),
+        hex: c.hex || resolveColorHex(c.name),
+        ...(c.image ? { image: c.image } : {})
       }));
+
+    // Merge all uploaded photos + any colour-specific photos into unique images list
+    const allImages = Array.from(
+      new Set([
+        ...formImages,
+        ...cleanedColors.map(c => c.image).filter((img): img is string => Boolean(img))
+      ])
+    );
+
+    if (allImages.length === 0) {
+      alert('Please add or upload at least one watch photo.');
+      return;
+    }
 
     const priceAED = Number(formPriceAED) || 249;
     const originalPriceAED = Number(formOriginalPriceAED) > priceAED
@@ -204,7 +310,7 @@ export const AdminDashboardPage: React.FC = () => {
       category: formCategory,
       subcategory: formSubcategory,
       watchType: formWatchType,
-      dialColor: formDialColor,
+      dialColor: cleanedColors.map(c => c.name).join(' / ') || formDialColor,
       strapMaterial: formStrapMaterial,
       caseMaterial: formCaseMaterial,
       priceAED,
@@ -214,8 +320,8 @@ export const AdminDashboardPage: React.FC = () => {
       discountPercentage,
       stock: 25,
       sizes: parsedSizes.length > 0 ? parsedSizes : ['Ladies Size'],
-      colors: parsedColors.length > 0 ? parsedColors : [{ name: 'Silver', hex: '#D9DCE0' }],
-      images: [formImageUrl || '/watches/ebel-25mm-silver.jpg'],
+      colors: cleanedColors.length > 0 ? cleanedColors : [{ name: 'Silver', hex: '#D9DCE0', image: allImages[0] }],
+      images: allImages,
       description: formDescription,
       fabric: `${formCaseMaterial} / ${formStrapMaterial}`,
       fit: 'Integrated Butterfly Clasp',
@@ -227,7 +333,7 @@ export const AdminDashboardPage: React.FC = () => {
       specifications: {
         'Brand': formBrand,
         'Movement': formWatchType,
-        'Dial': formDialColor,
+        'Dial': cleanedColors.map(c => c.name).join(', ') || formDialColor,
         'Case Material': formCaseMaterial,
         'Strap': formStrapMaterial,
         'Crystal': 'Scratch-Resistant Sapphire Crystal'
@@ -315,7 +421,7 @@ export const AdminDashboardPage: React.FC = () => {
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#F8F8F8] text-[#111111] border-b border-neutral-200 font-semibold uppercase tracking-wider text-[10px]">
                   <tr>
-                    <th className="p-3.5">Watch Model</th>
+                    <th className="p-3.5">Watch & Photos</th>
                     <th className="p-3.5">Category</th>
                     <th className="p-3.5">Colours</th>
                     <th className="p-3.5 text-right">Price (AED)</th>
@@ -328,20 +434,30 @@ export const AdminDashboardPage: React.FC = () => {
                     <tr key={prod.id} className="hover:bg-[#FBFBFB] transition">
                       <td className="p-3.5 font-sans">
                         <div className="flex items-center space-x-3">
-                          <img
-                            src={prod.images[0]}
-                            alt={prod.name}
-                            className="w-10 h-10 object-cover border border-neutral-200 shrink-0 bg-[#F8F8F8]"
-                          />
+                          <div className="flex items-center -space-x-2 shrink-0">
+                            {(prod.images || []).slice(0, 3).map((imgUrl, idx) => (
+                              <img
+                                key={idx}
+                                src={imgUrl}
+                                alt={`${prod.name} ${idx + 1}`}
+                                className="w-10 h-10 object-cover border border-neutral-300 bg-[#F8F8F8] rounded-xs shadow-xs"
+                              />
+                            ))}
+                            {(prod.images?.length || 0) > 3 && (
+                              <span className="w-7 h-7 rounded-full bg-[#111111] text-white text-[9px] font-mono flex items-center justify-center border border-white">
+                                +{prod.images.length - 3}
+                              </span>
+                            )}
+                          </div>
                           <div>
                             <p className="font-medium text-[#111111] line-clamp-1">{prod.name}</p>
                             <div className="flex items-center space-x-2 mt-0.5">
                               <span className="text-[10px] text-[#777777] uppercase tracking-wider">
                                 {prod.brand}
                               </span>
-                              {prod.isFeatured && (
-                                <span className="text-[9px] px-1 bg-black text-white uppercase font-sans">Featured</span>
-                              )}
+                              <span className="text-[9px] text-[#777777] font-mono">
+                                ({prod.images?.length || 0} photos)
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -352,13 +468,26 @@ export const AdminDashboardPage: React.FC = () => {
                         </span>
                       </td>
                       <td className="p-3.5 font-sans text-xs text-[#777777]">
-                        {prod.colors?.map(c => c.name).join(', ') || prod.dialColor || 'Standard'}
+                        <div className="flex flex-wrap gap-1.5">
+                          {(prod.colors || []).map((c, idx) => (
+                            <span
+                              key={idx}
+                              className="inline-flex items-center space-x-1 px-1.5 py-0.5 border border-neutral-200 bg-white text-[#111111] text-[10px]"
+                            >
+                              <span
+                                className="w-2 h-2 rounded-full border border-neutral-300"
+                                style={{ backgroundColor: c.hex }}
+                              />
+                              <span>{c.name}</span>
+                            </span>
+                          ))}
+                        </div>
                       </td>
                       <td className="p-3.5 text-right font-bold text-[#111111]">
-                        AED {(prod.priceAED || Math.round(prod.discountedPrice / 22.5)).toLocaleString('en-IN')}
+                        AED {(prod.priceAED || Math.round(prod.discountedPrice / 22.5)).toLocaleString('en-US')}
                       </td>
                       <td className="p-3.5 text-right text-[#777777] line-through text-[11px]">
-                        AED {(prod.originalPriceAED || Math.round(prod.originalPrice / 22.5)).toLocaleString('en-IN')}
+                        AED {(prod.originalPriceAED || Math.round(prod.originalPrice / 22.5)).toLocaleString('en-US')}
                       </td>
                       <td className="p-3.5 text-right">
                         <div className="flex items-center justify-end space-x-1.5">
@@ -419,7 +548,7 @@ export const AdminDashboardPage: React.FC = () => {
               </button>
             </div>
 
-            <form onSubmit={handleSaveProduct} className="p-6 space-y-4 text-xs max-h-[75vh] overflow-y-auto">
+            <form onSubmit={handleSaveProduct} className="p-6 space-y-5 text-xs max-h-[78vh] overflow-y-auto">
               <div>
                 <label className="block font-medium text-[#111111] mb-1">Watch Model Name</label>
                 <input
@@ -450,7 +579,7 @@ export const AdminDashboardPage: React.FC = () => {
                     onChange={e => setFormCategory(e.target.value as CategoryType)}
                     className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black bg-white"
                   >
-                    <option value="Women's Watches">Women's Watches</option>
+                    <option value="Women's Watches">Women's Watches (Ladies)</option>
                     <option value="Men's Watches">Men's Watches</option>
                     <option value="Luxury Watches">Luxury Watches</option>
                     <option value="Classic Watches">Classic Watches</option>
@@ -489,66 +618,91 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div>
-                  <label className="block font-medium text-[#111111] mb-1">Movement / Type</label>
-                  <input
-                    type="text"
-                    value={formWatchType}
-                    onChange={e => setFormWatchType(e.target.value)}
-                    placeholder="Swiss Made"
-                    className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black"
-                  />
-                </div>
-                <div>
-                  <label className="block font-medium text-[#111111] mb-1">Dial Color</label>
-                  <input
-                    type="text"
-                    value={formDialColor}
-                    onChange={e => setFormDialColor(e.target.value)}
-                    placeholder="White / Gold / Green"
-                    className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black"
-                  />
-                </div>
-                <div>
-                  <label className="block font-medium text-[#111111] mb-1">Strap Material</label>
-                  <input
-                    type="text"
-                    value={formStrapMaterial}
-                    onChange={e => setFormStrapMaterial(e.target.value)}
-                    placeholder="Stainless Steel"
-                    className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black"
-                  />
-                </div>
-                <div>
-                  <label className="block font-medium text-[#111111] mb-1">Case Material</label>
-                  <input
-                    type="text"
-                    value={formCaseMaterial}
-                    onChange={e => setFormCaseMaterial(e.target.value)}
-                    placeholder="Brushed Steel"
-                    className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black"
-                  />
-                </div>
-              </div>
+              {/* MULTIPLE PHOTOS SECTION WITH LIVE PREVIEWS */}
+              <div className="border border-neutral-200 p-4 bg-[#FAFAFA] space-y-3">
+                <div className="flex items-center justify-between">
+                  <label className="font-bold text-[#111111] uppercase tracking-wider text-[11px] flex items-center space-x-1.5">
+                    <ImageIcon className="w-4 h-4" />
+                    <span>Watch Photos ({formImages.length})</span>
+                  </label>
 
-              <div>
-                <label className="block font-medium text-[#111111] mb-1">Watch Image URL / Cloudinary CDN</label>
-                <input
-                  type="text"
-                  required
-                  value={formImageUrl}
-                  onChange={e => setFormImageUrl(e.target.value)}
-                  placeholder="/watches/ebel-25mm-silver.jpg"
-                  className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black font-mono text-xs"
-                />
+                  <label className="cursor-pointer inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#111111] text-white text-[11px] font-semibold hover:bg-neutral-800 transition">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{isUploadingCloudinary ? 'Uploading...' : 'Upload Multiple Photos'}</span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      disabled={isUploadingCloudinary}
+                      onChange={handleMultipleImageUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                {/* Live Preview Grid of Added Photos */}
+                {formImages.length > 0 ? (
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                    {formImages.map((imgUrl, idx) => (
+                      <div key={idx} className="relative aspect-square border border-neutral-300 bg-white group overflow-hidden">
+                        <img
+                          src={imgUrl}
+                          alt={`Watch preview ${idx + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                        {idx === 0 && (
+                          <span className="absolute top-1 left-1 bg-[#111111] text-white text-[8px] font-bold uppercase px-1.5 py-0.5">
+                            Main
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(imgUrl)}
+                          className="absolute top-1 right-1 p-1 bg-red-600 text-white rounded-full opacity-90 hover:opacity-100 transition"
+                          title="Remove photo"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-4 border border-dashed border-neutral-300 bg-white text-center text-neutral-500 text-[11px]">
+                    No photos added yet. Upload one or more photos above, paste an image URL, or pick from the vault below.
+                  </div>
+                )}
+
+                {uploadFeedback && (
+                  <p className="text-[10px] text-emerald-700 font-semibold flex items-center space-x-1">
+                    <Check className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{uploadFeedback}</span>
+                  </p>
+                )}
+
+                {/* Add by URL */}
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={newImageUrlInput}
+                    onChange={e => setNewImageUrlInput(e.target.value)}
+                    placeholder="Or paste image URL and click Add..."
+                    className="flex-1 px-3 py-1.5 border border-neutral-300 bg-white focus:outline-none focus:border-black font-mono text-[11px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddImageUrl}
+                    className="px-3 py-1.5 border border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white font-semibold transition text-[11px]"
+                  >
+                    + Add URL
+                  </button>
+                </div>
 
                 {/* Quick Select Vault Photos */}
-                <div className="mt-3">
+                <div>
                   <span className="text-[10px] uppercase font-bold text-neutral-500 block mb-1.5">
-                    Quick Select Vault Photos:
+                    Quick Add Vault Photos (click to add/remove):
                   </span>
-                  <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                  <div className="grid grid-cols-5 sm:grid-cols-7 gap-2">
                     {[
                       { name: 'EBEL Silver', url: '/watches/ebel-25mm-silver.jpg' },
                       { name: 'EBEL Gold', url: '/watches/ebel-25mm-gold.jpg' },
@@ -564,63 +718,124 @@ export const AdminDashboardPage: React.FC = () => {
                       { name: 'Silver Blue', url: '/watches/gucci-silver-blue.jpg' },
                       { name: 'Silver Green', url: '/watches/gucci-silver-green.jpg' },
                       { name: 'Silver Black', url: '/watches/gucci-silver-black.jpg' },
-                    ].map((preset, pIdx) => (
-                      <button
-                        key={pIdx}
-                        type="button"
-                        onClick={() => setFormImageUrl(preset.url)}
-                        className={`group relative aspect-square border overflow-hidden transition ${
-                          formImageUrl === preset.url
-                            ? 'border-black ring-2 ring-black'
-                            : 'border-neutral-200 hover:border-black'
-                        }`}
-                        title={preset.name}
-                      >
-                        <img
-                          src={preset.url}
-                          alt={preset.name}
-                          className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
-                        />
-                      </button>
-                    ))}
+                    ].map((preset, pIdx) => {
+                      const isAdded = formImages.includes(preset.url);
+                      return (
+                        <button
+                          key={pIdx}
+                          type="button"
+                          onClick={() => {
+                            if (isAdded) handleRemoveImage(preset.url);
+                            else setFormImages(prev => [...prev, preset.url]);
+                          }}
+                          className={`group relative aspect-square border overflow-hidden transition ${
+                            isAdded
+                              ? 'border-black ring-2 ring-black'
+                              : 'border-neutral-200 hover:border-black'
+                          }`}
+                          title={preset.name}
+                        >
+                          <img
+                            src={preset.url}
+                            alt={preset.name}
+                            className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
+                          />
+                          {isAdded && (
+                            <span className="absolute top-0.5 right-0.5 bg-black text-white rounded-full p-0.5">
+                              <Check className="w-2.5 h-2.5" />
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
-
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <label className="cursor-pointer inline-flex items-center space-x-1.5 px-3 py-1.5 border border-neutral-900 bg-[#111111] text-white text-[11px] font-medium hover:bg-neutral-800 transition">
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>{isUploadingCloudinary ? 'Uploading to Cloudinary...' : `Upload to Cloudinary (${cloudinaryStatus.cloudName})`}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      disabled={isUploadingCloudinary}
-                      onChange={handleImageFileUpload}
-                      className="hidden"
-                    />
-                  </label>
-
-                  {isUploadingCloudinary && (
-                    <span className="text-[11px] text-amber-600 font-mono flex items-center animate-pulse">
-                      Processing upload...
-                    </span>
-                  )}
-
-                  {formImageUrl && !isUploadingCloudinary && (
-                    <span className="text-[10px] text-emerald-700 font-semibold flex items-center">
-                      <Check className="w-3 h-3 mr-1" />
-                      {formImageUrl.includes('cloudinary.com') ? 'Hosted on Cloudinary CDN' : 'Image Linked'}
-                    </span>
-                  )}
-                </div>
-
-                {uploadFeedback && (
-                  <p className="mt-1.5 text-[10px] text-neutral-500 font-mono truncate">
-                    {uploadFeedback}
-                  </p>
-                )}
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              {/* MULTIPLE COLOURS BUILDER */}
+              <div className="border border-neutral-200 p-4 bg-[#FAFAFA] space-y-3">
+                <div className="flex items-center justify-between">
+                  <label className="font-bold text-[#111111] uppercase tracking-wider text-[11px]">
+                    Colour Variants ({formColorVariants.length})
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleAddColorRow}
+                    className="px-3 py-1 bg-[#111111] text-white text-[11px] font-semibold hover:bg-neutral-800 transition flex items-center space-x-1"
+                  >
+                    <Plus className="w-3 h-3" />
+                    <span>Add Colour</span>
+                  </button>
+                </div>
+
+                <div className="space-y-2.5">
+                  {formColorVariants.map((col, idx) => (
+                    <div key={idx} className="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white p-2.5 border border-neutral-200">
+                      <input
+                        type="color"
+                        value={col.hex || '#111111'}
+                        onChange={e => handleUpdateColorRow(idx, 'hex', e.target.value)}
+                        className="w-7 h-7 p-0 border border-neutral-300 cursor-pointer shrink-0"
+                        title="Pick Swatch Colour"
+                      />
+
+                      <input
+                        type="text"
+                        placeholder="Colour Name (e.g. White, Gold)"
+                        value={col.name}
+                        onChange={e => handleUpdateColorRow(idx, 'name', e.target.value)}
+                        className="flex-1 min-w-[110px] px-2.5 py-1.5 border border-neutral-300 focus:outline-none focus:border-black text-xs"
+                      />
+
+                      <select
+                        value={col.image || ''}
+                        onChange={e => handleUpdateColorRow(idx, 'image', e.target.value)}
+                        className="px-2 py-1.5 border border-neutral-300 bg-white text-[11px] max-w-[140px]"
+                      >
+                        <option value="">Default Photo</option>
+                        {formImages.map((imgUrl, i) => (
+                          <option key={i} value={imgUrl}>
+                            Photo {i + 1}
+                          </option>
+                        ))}
+                      </select>
+
+                      <label className="cursor-pointer px-2.5 py-1.5 border border-neutral-300 bg-[#F8F9FA] hover:border-black text-[10px] font-semibold shrink-0 flex items-center space-x-1">
+                        <Upload className="w-3 h-3" />
+                        <span>Upload</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          disabled={isUploadingCloudinary}
+                          onChange={e => handleColorVariantImageUpload(idx, e)}
+                          className="hidden"
+                        />
+                      </label>
+
+                      {col.image && (
+                        <img
+                          src={col.image}
+                          alt={col.name}
+                          className="w-8 h-8 object-cover border border-neutral-300 shrink-0"
+                        />
+                      )}
+
+                      {formColorVariants.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveColorRow(idx)}
+                          className="p-1.5 text-red-600 hover:bg-red-50 transition shrink-0"
+                          title="Remove Colour"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block font-medium text-[#111111] mb-1">Size (e.g. 25mm, Ladies Size)</label>
                   <input
@@ -631,12 +846,22 @@ export const AdminDashboardPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-[#111111] mb-1">Colours (comma separated)</label>
+                  <label className="block font-medium text-[#111111] mb-1">Movement / Type</label>
                   <input
                     type="text"
-                    value={formColors}
-                    onChange={e => setFormColors(e.target.value)}
-                    placeholder="White, Gold, Green, Black"
+                    value={formWatchType}
+                    onChange={e => setFormWatchType(e.target.value)}
+                    placeholder="Swiss Made"
+                    className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black"
+                  />
+                </div>
+                <div>
+                  <label className="block font-medium text-[#111111] mb-1">Strap Material</label>
+                  <input
+                    type="text"
+                    value={formStrapMaterial}
+                    onChange={e => setFormStrapMaterial(e.target.value)}
+                    placeholder="Stainless Steel"
                     className="w-full px-3 py-2 border border-neutral-300 focus:outline-none focus:border-black"
                   />
                 </div>
