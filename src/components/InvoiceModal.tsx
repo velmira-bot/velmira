@@ -61,9 +61,8 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, isOpen, onClo
                 Haute Horlogerie Ateliers
               </p>
               <p className="text-xs text-stone-500 mt-2 max-w-xs leading-relaxed">
-                GSTIN: 27AABCV8942K1Z9 | CIN: U18209MH2026PLC098234<br />
                 Email: velmirafashion00@gmail.com<br />
-                UAE: +971 556787854 | IND: +91 8893777727
+                UAE Concierge: +971 556787854
               </p>
             </div>
             <div className="text-right">

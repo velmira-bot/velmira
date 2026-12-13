@@ -15,29 +15,6 @@ import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { getWhatsAppContact } from '../utils/whatsapp';
 
-const INDIAN_STATES = [
-  'Maharashtra',
-  'Delhi',
-  'Karnataka',
-  'Tamil Nadu',
-  'Gujarat',
-  'Telangana',
-  'Kerala',
-  'Uttar Pradesh',
-  'West Bengal',
-  'Rajasthan',
-  'Punjab',
-  'Haryana',
-  'Madhya Pradesh',
-  'Bihar',
-  'Andhra Pradesh',
-  'Goa',
-  'Odisha',
-  'Assam',
-  'Jammu & Kashmir',
-  'Chandigarh'
-];
-
 const UAE_EMIRATES = [
   'Dubai',
   'Abu Dhabi',
@@ -50,19 +27,18 @@ const UAE_EMIRATES = [
 
 export const CheckoutPage: React.FC = () => {
   const { cart, finalTotal, clearCart } = useCart();
-  const { formatPrice, currency, country, setRegion } = useCurrency();
+  const { formatPrice, country } = useCurrency();
 
   // Mobile order summary accordion state
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
 
-  // Clean empty shipping state (NO mock/demo addresses)
+  // Clean empty shipping state
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [addressLine, setAddressLine] = useState('');
   const [landmark, setLandmark] = useState('');
   const [city, setCity] = useState('');
-  const [stateOrEmirate, setStateOrEmirate] = useState(country === 'UAE' ? 'Dubai' : 'Maharashtra');
-  const [pincode, setPincode] = useState('');
+  const [stateOrEmirate, setStateOrEmirate] = useState('Dubai');
   const [notes, setNotes] = useState('');
   const [showOptionalFields, setShowOptionalFields] = useState(false);
 
@@ -73,12 +49,6 @@ export const CheckoutPage: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [orderRef, setOrderRef] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-
-  // Handle region switch directly on checkout
-  const handleCountryToggle = (newCountry: 'India' | 'UAE') => {
-    setRegion(newCountry);
-    setStateOrEmirate(newCountry === 'UAE' ? 'Dubai' : 'Maharashtra');
-  };
 
   // If bag is empty and not yet submitted
   if (cart.length === 0 && !isSubmitted) {
@@ -124,16 +94,6 @@ export const CheckoutPage: React.FC = () => {
       window.scrollTo({ top: 100, behavior: 'smooth' });
       return;
     }
-    if (country === 'India') {
-      if (!city.trim()) {
-        setErrorMessage('Please enter your city.');
-        return;
-      }
-      if (!pincode.trim() || pincode.trim().length !== 6) {
-        setErrorMessage('Please enter a valid 6-digit Indian PIN code.');
-        return;
-      }
-    }
 
     // Generate clean inquiry reference ID
     const refId = `VEL-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -145,7 +105,7 @@ export const CheckoutPage: React.FC = () => {
       '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
       `*Reference:* ${refId}`,
       `*Date:* ${new Date().toLocaleDateString('en-GB')}`,
-      `*Destination:* ${country === 'UAE' ? '🇦🇪 United Arab Emirates' : '🇮🇳 India'}`,
+      `*Destination:* 🇦🇪 United Arab Emirates`,
       '',
       '👤 *CLIENT DETAILS:*',
       `• *Name:* ${fullName.trim()}`,
@@ -159,14 +119,8 @@ export const CheckoutPage: React.FC = () => {
       lines.push(`• *Landmark:* ${landmark.trim()}`);
     }
 
-    if (country === 'India') {
-      lines.push(`• *City:* ${city.trim()}`);
-      lines.push(`• *State:* ${stateOrEmirate}`);
-      lines.push(`• *PIN Code:* ${pincode.trim()}`);
-    } else {
-      lines.push(`• *Emirate:* ${stateOrEmirate}`);
-      if (city.trim()) lines.push(`• *Area / Makani:* ${city.trim()}`);
-    }
+    lines.push(`• *Emirate:* ${stateOrEmirate}`);
+    if (city.trim()) lines.push(`• *Area / Makani:* ${city.trim()}`);
 
     lines.push('');
     lines.push('⌚ *SELECTED WATCHES:*');
@@ -278,32 +232,9 @@ export const CheckoutPage: React.FC = () => {
             </span>
           </div>
 
-          {/* Compact Country Selector Pill */}
-          <div className="inline-flex border border-neutral-200 bg-[#F8F8F8] p-0.5">
-            <button
-              type="button"
-              onClick={() => handleCountryToggle('India')}
-              className={`px-3 py-1 text-[11px] font-bold transition flex items-center space-x-1 ${
-                country === 'India'
-                  ? 'bg-[#111111] text-white'
-                  : 'text-[#777777] hover:text-[#111111]'
-              }`}
-            >
-              <span>🇮🇳</span>
-              <span>₹</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleCountryToggle('UAE')}
-              className={`px-3 py-1 text-[11px] font-bold transition flex items-center space-x-1 ${
-                country === 'UAE'
-                  ? 'bg-[#111111] text-white'
-                  : 'text-[#777777] hover:text-[#111111]'
-              }`}
-            >
-              <span>🇦🇪</span>
-              <span>AED</span>
-            </button>
+          <div className="inline-flex items-center space-x-1.5 border border-neutral-200 bg-[#F8F8F8] px-3 py-1.5 text-[11px] font-bold">
+            <span>🇦🇪</span>
+            <span>UAE (AED)</span>
           </div>
         </div>
 
@@ -402,13 +333,13 @@ export const CheckoutPage: React.FC = () => {
                     </label>
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-mono font-bold text-[#777777] shrink-0">
-                        {country === 'UAE' ? '🇦🇪 +971' : '🇮🇳 +91'}
+                        🇦🇪 +971
                       </span>
                       <input
                         type="tel"
                         required
                         autoComplete="tel"
-                        placeholder={country === 'UAE' ? '50 123 4567' : '98765 43210'}
+                        placeholder="50 123 4567"
                         value={phone}
                         onChange={e => setPhone(e.target.value)}
                         className="w-full bg-transparent text-xs sm:text-sm text-[#111111] font-mono placeholder-[#AAAAAA] focus:outline-none"
@@ -425,7 +356,7 @@ export const CheckoutPage: React.FC = () => {
                     2. Delivery Location
                   </h4>
                   <span className="text-[10px] text-[#111111] font-semibold">
-                    {country === 'UAE' ? 'United Arab Emirates' : 'India'}
+                    United Arab Emirates
                   </span>
                 </div>
 
@@ -439,100 +370,43 @@ export const CheckoutPage: React.FC = () => {
                       type="text"
                       required
                       autoComplete="street-address"
-                      placeholder={
-                        country === 'UAE'
-                          ? 'Villa / Apartment, Building, Street / District'
-                          : 'Flat / House No., Apartment, Street / Area'
-                      }
+                      placeholder="Villa / Apartment, Building, Street / District"
                       value={addressLine}
                       onChange={e => setAddressLine(e.target.value)}
                       className="w-full bg-transparent text-xs sm:text-sm text-[#111111] placeholder-[#AAAAAA] focus:outline-none"
                     />
                   </div>
 
-                  {/* Region Specific Rows */}
-                  {country === 'India' ? (
-                    <>
-                      {/* State Dropdown */}
-                      <div className="p-3">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#777777] mb-1">
-                          State <span className="text-red-500">*</span>
-                        </label>
-                        <select
-                          value={stateOrEmirate}
-                          onChange={e => setStateOrEmirate(e.target.value)}
-                          className="w-full bg-transparent text-xs sm:text-sm text-[#111111] focus:outline-none cursor-pointer"
-                        >
-                          {INDIAN_STATES.map(st => (
-                            <option key={st} value={st}>{st}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      {/* City & PIN Code */}
-                      <div className="grid grid-cols-2 divide-x divide-neutral-200 bg-white">
-                        <div className="p-3">
-                          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#777777] mb-1">
-                            City <span className="text-red-500">*</span>
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            placeholder="e.g. Mumbai"
-                            value={city}
-                            onChange={e => setCity(e.target.value)}
-                            className="w-full bg-transparent text-xs sm:text-sm text-[#111111] placeholder-[#AAAAAA] focus:outline-none"
-                          />
-                        </div>
-
-                        <div className="p-3">
-                          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#777777] mb-1">
-                            PIN Code <span className="text-red-500">*</span>
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            maxLength={6}
-                            placeholder="6 Digits"
-                            value={pincode}
-                            onChange={e => setPincode(e.target.value.replace(/\D/g, ''))}
-                            className="w-full bg-transparent text-xs sm:text-sm text-[#111111] font-mono placeholder-[#AAAAAA] focus:outline-none"
-                          />
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    /* UAE Fields: Emirate & Area */
-                    <div className="grid grid-cols-2 divide-x divide-neutral-200 bg-white">
-                      <div className="p-3">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#777777] mb-1">
-                          Emirate <span className="text-red-500">*</span>
-                        </label>
-                        <select
-                          value={stateOrEmirate}
-                          onChange={e => setStateOrEmirate(e.target.value)}
-                          className="w-full bg-transparent text-xs sm:text-sm text-[#111111] focus:outline-none cursor-pointer"
-                        >
-                          {UAE_EMIRATES.map(em => (
-                            <option key={em} value={em}>{em}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="p-3">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#777777] mb-1">
-                          Area / Makani
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="e.g. Downtown"
-                          value={city}
-                          onChange={e => setCity(e.target.value)}
-                          className="w-full bg-transparent text-xs sm:text-sm text-[#111111] placeholder-[#AAAAAA] focus:outline-none"
-                        />
-                      </div>
+                  {/* UAE Fields: Emirate & Area */}
+                  <div className="grid grid-cols-2 divide-x divide-neutral-200 bg-white">
+                    <div className="p-3">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#777777] mb-1">
+                        Emirate <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        value={stateOrEmirate}
+                        onChange={e => setStateOrEmirate(e.target.value)}
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#111111] focus:outline-none cursor-pointer"
+                      >
+                        {UAE_EMIRATES.map(em => (
+                          <option key={em} value={em}>{em}</option>
+                        ))}
+                      </select>
                     </div>
-                  )}
+
+                    <div className="p-3">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#777777] mb-1">
+                        Area / Makani
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Downtown"
+                        value={city}
+                        onChange={e => setCity(e.target.value)}
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#111111] placeholder-[#AAAAAA] focus:outline-none"
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 {/* Optional Landmark & Notes Toggle */}

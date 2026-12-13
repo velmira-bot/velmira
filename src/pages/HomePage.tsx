@@ -97,7 +97,7 @@ export const HomePage: React.FC = () => {
               </div>
               <div>
                 <span className="block text-xs font-bold uppercase tracking-wider text-[#111111]">White-Glove Cargo</span>
-                <span className="text-[11px] text-[#71717A]">Direct insured delivery in India & UAE</span>
+                <span className="text-[11px] text-[#71717A]">Direct insured delivery across UAE</span>
               </div>
             </div>
           </div>
@@ -255,7 +255,7 @@ export const HomePage: React.FC = () => {
                 Best Sellers
               </h2>
               <p className="text-xs text-[#71717A] mt-1 max-w-md">
-                Our most sought-after chronographs, divers, and vintage steel models loved across India & the UAE.
+                Our most sought-after luxury and ladies timepieces loved across the UAE.
               </p>
             </div>
             <Link

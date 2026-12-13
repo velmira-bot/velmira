@@ -189,7 +189,7 @@ export const ProductDetailPage: React.FC = () => {
                     )}
                   </div>
                   <p className="text-[11px] text-[#71717A] mt-1.5">
-                    Direct insured delivery to <strong className="text-[#111111]">{country === 'UAE' ? '🇦🇪 United Arab Emirates' : '🇮🇳 India'}</strong> with serial authenticity card.
+                    Direct insured delivery across <strong className="text-[#111111]">🇦🇪 United Arab Emirates</strong> with serial authenticity card.
                   </p>
                 </div>
 

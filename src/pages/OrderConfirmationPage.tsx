@@ -47,7 +47,7 @@ export const OrderConfirmationPage: React.FC = () => {
             <div>
               <span className="text-[#777777] block font-semibold uppercase text-[10px]">Total Amount</span>
               <span className="font-mono font-bold text-[#111111] text-sm mt-0.5 block">
-                ₹{order?.totalAmount?.toLocaleString('en-IN') || '—'}
+                AED {order?.totalAmountAED?.toLocaleString('en-US') || Math.round((order?.totalAmount || 0) / 22.5).toLocaleString('en-US') || '—'}
               </span>
             </div>
           </div>

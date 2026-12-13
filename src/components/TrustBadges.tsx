@@ -10,13 +10,13 @@ export const TrustBadges: React.FC = () => {
     },
     {
       icon: Truck,
-      title: 'Pan-India & UAE Express',
+      title: 'UAE Express Delivery',
       subtitle: 'Insured doorstep dispatch'
     },
     {
       icon: MessageSquare,
       title: 'WhatsApp Concierge',
-      subtitle: 'Direct: IND & UAE Dedicated Support'
+      subtitle: 'Direct: +971 556787854'
     },
     {
       icon: RotateCcw,

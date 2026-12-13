@@ -93,47 +93,13 @@ export const Navbar: React.FC = () => {
             </span>
             <span className="text-neutral-300">|</span>
             <span className="truncate text-[#64748B] text-[10px] sm:text-[11px]">
-              Complimentary Insured Delivery (India & UAE) • Concierge: <a href={`https://wa.me/${whatsappContact.raw}`} target="_blank" rel="noreferrer" className="text-[#111111] font-semibold hover:underline">{whatsappContact.display}</a>
+              Complimentary Insured Delivery Across UAE • Concierge: <a href={`https://wa.me/${whatsappContact.raw}`} target="_blank" rel="noreferrer" className="text-[#111111] font-semibold hover:underline">{whatsappContact.display}</a>
             </span>
           </div>
 
           <div className="flex items-center space-x-4 text-xs shrink-0">
-            {/* Region / Currency Switcher */}
-            <div ref={regionRef} className="relative">
-              <button
-                onClick={() => setIsRegionMenuOpen(!isRegionMenuOpen)}
-                className="flex items-center space-x-1.5 py-0.5 px-2 rounded border border-neutral-300 bg-white text-[#111111] hover:border-black transition text-[11px]"
-              >
-                <span>{country === 'UAE' ? '🇦🇪 UAE (AED)' : '🇮🇳 India (INR ₹)'}</span>
-                <ChevronDown className="w-3 h-3 text-[#64748B]" />
-              </button>
-
-              {isRegionMenuOpen && (
-                <div className="absolute right-0 mt-1 w-44 bg-white text-[#111111] rounded-xl shadow-xl border border-neutral-200 py-1.5 z-50 text-xs">
-                  <button
-                    onClick={() => { setRegion('India'); setIsRegionMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-neutral-50 ${country === 'India' ? 'font-bold text-black' : 'text-[#64748B]'}`}
-                  >
-                    <span>🇮🇳 India (₹ INR)</span>
-                    {country === 'India' && <span className="text-[10px] bg-neutral-100 text-black px-1.5 rounded font-mono">Active</span>}
-                  </button>
-                  <button
-                    onClick={() => { setRegion('UAE'); setIsRegionMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-neutral-50 ${country === 'UAE' ? 'font-bold text-black' : 'text-[#64748B]'}`}
-                  >
-                    <span>🇦🇪 UAE (AED د.إ)</span>
-                    {country === 'UAE' && <span className="text-[10px] bg-neutral-100 text-black px-1.5 rounded font-mono">Active</span>}
-                  </button>
-                  <div className="border-t border-neutral-100 mt-1 pt-1">
-                    <button
-                      onClick={() => { setIsRegionMenuOpen(false); setIsRegionModalOpen(true); }}
-                      className="w-full text-left px-3 py-1.5 text-[11px] text-[#64748B] hover:text-black font-medium"
-                    >
-                      🗺️ Change Destination
-                    </button>
-                  </div>
-                </div>
-              )}
+            <div className="flex items-center space-x-1.5 py-0.5 px-2.5 rounded border border-neutral-300 bg-white text-[#111111] text-[11px] font-medium">
+              <span>🇦🇪 UAE (AED)</span>
             </div>
 
             <Link to="/admin" className="text-[#64748B] hover:text-black transition flex items-center space-x-1 text-[11px]">
@@ -248,7 +214,7 @@ export const Navbar: React.FC = () => {
                             {watch.name}
                           </p>
                           <span className="text-xs font-mono font-bold text-neutral-800">
-                            {country === 'UAE' ? `AED ${watch.priceAED}` : `₹${watch.discountedPrice.toLocaleString('en-IN')}`}
+                            AED {watch.priceAED}
                           </span>
                         </div>
                       </Link>

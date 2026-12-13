@@ -179,7 +179,7 @@ export const WatchHeroSlider: React.FC = () => {
             </div>
             <div className="border-l border-neutral-200 pl-3 shrink-0 flex items-center space-x-2">
               <span className="text-xs sm:text-sm font-mono font-bold text-[#111111]">
-                {currency === 'AED' ? current.priceAED : current.price}
+                {current.priceAED}
               </span>
               <Link
                 to={current.link}

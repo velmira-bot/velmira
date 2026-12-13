@@ -4,14 +4,13 @@ import { AuthProvider } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { CartProvider } from './context/CartContext';
 import { ShopProvider } from './context/ShopContext';
-import { CurrencyProvider, useCurrency } from './context/CurrencyContext';
+import { CurrencyProvider } from './context/CurrencyContext';
 
 import { Navbar } from './components/Navbar';
 import { CategoryBar } from './components/CategoryBar';
 import { Footer } from './components/Footer';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { VelmiraIntroLoader } from './components/VelmiraIntroLoader';
-import { RegionSelectModal } from './components/RegionSelectModal';
 import { TiltedVerticalMarquee } from './components/TiltedVerticalMarquee';
 
 import { HomePage } from './pages/HomePage';
@@ -28,8 +27,6 @@ const AppLayout: React.FC = () => {
   const isAdmin = location.pathname.startsWith('/admin');
   const isCheckout = location.pathname.startsWith('/checkout');
 
-  const { isRegionModalOpen, setIsRegionModalOpen } = useCurrency();
-  
   // When refreshing the site, always start fresh from the beginning with the minimal VELMIRA intro
   const [showIntro, setShowIntro] = useState<boolean>(true);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
@@ -62,12 +59,7 @@ const AppLayout: React.FC = () => {
 
   const handleIntroComplete = useCallback(() => {
     setShowIntro(false);
-    // After intro finishes, check if country is selected
-    const regionChosen = localStorage.getItem('velmira_region_chosen');
-    if (!regionChosen) {
-      setIsRegionModalOpen(true);
-    }
-  }, [setIsRegionModalOpen]);
+  }, []);
 
   return (
     <div className="flex flex-col min-h-screen text-[#111111] bg-white selection:bg-black selection:text-white pr-6 sm:pr-7.5">
@@ -88,12 +80,6 @@ const AppLayout: React.FC = () => {
       {showIntro && !isAdmin && (
         <VelmiraIntroLoader onComplete={handleIntroComplete} />
       )}
-
-      {/* 2. Destination Pop-up Modal: Are you shopping from INDIA or UAE? */}
-      <RegionSelectModal
-        isOpen={isRegionModalOpen && !showIntro}
-        onClose={() => setIsRegionModalOpen(false)}
-      />
 
       {!isCheckout && <Navbar />}
       {!isAdmin && !isCheckout && <CategoryBar />}
