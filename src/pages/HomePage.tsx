@@ -60,6 +60,13 @@ export const HomePage: React.FC = () => {
       subtitle: "Gold, Silver+Gold & Silver",
       image: "/watches/cartier-19mm-gold.jpg",
       tag: "AED 329"
+    },
+    {
+      name: "CARTIER 19mm Diamond",
+      categoryKey: "Luxury Watches",
+      subtitle: "Diamond Bezel • Gold, Silver+Gold & Silver",
+      image: "/watches/cartier-19mm-diamond-gold.jpg",
+      tag: "AED 329"
     }
   ];
 

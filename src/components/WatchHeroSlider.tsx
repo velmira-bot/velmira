@@ -92,6 +92,17 @@ export const WATCH_SLIDES: WatchSlide[] = [
     price: '₹7,403',
     priceAED: 'AED 329',
     link: '/watches/prod-cartier-19mm'
+  },
+  {
+    id: 'slide-8',
+    image: '/watches/cartier-19mm-diamond-gold.jpg',
+    category: 'UNISEX WATCHES • 19MM DIAMOND',
+    title: 'CARTIER DIAMOND BEZEL 19MM',
+    subtitle: 'Diamond-set square bezel in Gold, Silver+Gold, and Silver.',
+    movement: 'Swiss Made • 19mm Unisex • 3 Colours',
+    price: '₹7,403',
+    priceAED: 'AED 329',
+    link: '/watches/prod-cartier-19mm-diamond'
   }
 ];
 

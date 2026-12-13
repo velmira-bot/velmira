@@ -728,6 +728,9 @@ export const AdminDashboardPage: React.FC = () => {
                       { name: 'CARTIER Gold', url: '/watches/cartier-19mm-gold.jpg' },
                       { name: 'CARTIER Silver+Gold', url: '/watches/cartier-19mm-silver-gold.jpg' },
                       { name: 'CARTIER Silver', url: '/watches/cartier-19mm-silver.jpg' },
+                      { name: 'CARTIER Diamond Gold', url: '/watches/cartier-19mm-diamond-gold.jpg' },
+                      { name: 'CARTIER Diamond S+G', url: '/watches/cartier-19mm-diamond-silver-gold.jpg' },
+                      { name: 'CARTIER Diamond Silver', url: '/watches/cartier-19mm-diamond-silver.jpg' },
                     ].map((preset, pIdx) => {
                       const isAdded = formImages.includes(preset.url);
                       return (

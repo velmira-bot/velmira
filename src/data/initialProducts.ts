@@ -377,6 +377,59 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Bracelet': 'Supple Brick-Link Bracelet'
     },
     createdAt: '2026-12-13T22:35:00Z'
+  },
+  {
+    id: 'prod-cartier-19mm-diamond',
+    name: 'CARTIER Panthère Diamond Bezel 19mm Unisex Watch',
+    brand: 'CARTIER',
+    category: 'Luxury Watches',
+    subcategory: 'Unisex 19mm Mini',
+    originalPrice: 14828,
+    discountedPrice: 7403,
+    originalPriceAED: 659,
+    priceAED: 329,
+    discountPercentage: 50,
+    rating: 4.9,
+    ratingCount: 185,
+    reviewCount: 0,
+    images: [
+      '/watches/cartier-19mm-diamond-gold.jpg',
+      '/watches/cartier-19mm-diamond-silver-gold.jpg',
+      '/watches/cartier-19mm-diamond-silver.jpg'
+    ],
+    sizes: ['19mm'],
+    colors: [
+      { name: 'Gold', hex: '#D4AF37', image: '/watches/cartier-19mm-diamond-gold.jpg' },
+      { name: 'Silver+Gold', hex: '#C8B98E', image: '/watches/cartier-19mm-diamond-silver-gold.jpg' },
+      { name: 'Silver', hex: '#D9DCE0', image: '/watches/cartier-19mm-diamond-silver.jpg' }
+    ],
+    stock: 25,
+    isFeatured: true,
+    isTrending: true,
+    isBestSeller: true,
+    isNewArrival: true,
+    isTopDeal: true,
+    description:
+      'CARTIER Mini Size 19mm Unisex timepiece elevated with a brilliant diamond-set bezel, ivory Roman numeral dial, blued-steel hands, and supple brick-link bracelet. Available in Gold, Silver+Gold, and Silver finishes.',
+    watchType: 'Swiss Made • 19mm Unisex',
+    dialColor: 'Ivory Roman Dial',
+    strapMaterial: 'Brick-Link Steel Bracelet',
+    caseMaterial: '19mm Square Case • Diamond Bezel',
+    availability: 'In Stock (Ships in 24 Hours)',
+    fabric: 'Stainless Steel / Gold Tone, Sapphire Crystal',
+    fit: '19mm Mini Size • Unisex Fit • Deployant Clasp',
+    pattern: 'Diamond-Set Square Bezel with Roman Numerals',
+    occasion: 'Unisex Luxury, Everyday Elegance & Evening Formals',
+    care: 'Wipe with soft microfiber cloth after wear.',
+    specifications: {
+      'Brand': 'CARTIER (Swiss Made)',
+      'Case Diameter': '19mm Mini Size (Unisex)',
+      'Colours': 'Gold, Silver+Gold, Silver',
+      'Bezel': 'Diamond-Set Square Bezel',
+      'Dial': 'Ivory Dial with Roman Numerals & Blued Hands',
+      'Bracelet': 'Supple Brick-Link Bracelet'
+    },
+    createdAt: '2026-12-13T22:38:00Z'
   }
 ];
 
