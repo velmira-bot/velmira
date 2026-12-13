@@ -216,6 +216,61 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Water Resistance': '5 ATM'
     },
     createdAt: '2026-12-12T22:22:00Z'
+  },
+  {
+    id: 'prod-hublot-33mm',
+    name: 'HUBLOT Big Bang 33mm Mini Size',
+    brand: 'HUBLOT',
+    category: "Men's Watches",
+    subcategory: 'Swiss Luxury Quartz',
+    originalPrice: 13478,
+    discountedPrice: 6728,
+    originalPriceAED: 599,
+    priceAED: 299,
+    discountPercentage: 50,
+    rating: 4.9,
+    ratingCount: 210,
+    reviewCount: 0,
+    images: [
+      '/watches/hublot-33mm-blue.jpg',
+      '/watches/hublot-33mm-green.jpg',
+      '/watches/hublot-33mm-black.jpg',
+      '/watches/hublot-33mm-green-croc.jpg'
+    ],
+    sizes: ['33mm'],
+    colors: [
+      { name: 'Blue', hex: '#1E4D8C', image: '/watches/hublot-33mm-blue.jpg' },
+      { name: 'Green', hex: '#4B6435', image: '/watches/hublot-33mm-green.jpg' },
+      { name: 'Black', hex: '#1A1A1A', image: '/watches/hublot-33mm-black.jpg' },
+      { name: 'Green Crocodile', hex: '#5A6E2E', image: '/watches/hublot-33mm-green-croc.jpg' }
+    ],
+    stock: 25,
+    isFeatured: true,
+    isTrending: true,
+    isBestSeller: true,
+    isNewArrival: true,
+    isTopDeal: true,
+    description:
+      'HUBLOT Big Bang 33mm Mini Size men\'s timepiece crafted in brushed stainless steel with a diamond-set bezel, date window, and deployant clasp. Available in Blue, Green, and Black ribbed rubber straps plus an exclusive Green Crocodile leather strap option.',
+    watchType: 'Swiss Made • 33mm Mini Size',
+    dialColor: 'Blue / Green / Black',
+    strapMaterial: 'Ribbed Rubber / Crocodile Leather Strap',
+    caseMaterial: '33mm Brushed Steel • Diamond Bezel',
+    availability: 'In Stock (Ships in 24 Hours)',
+    fabric: 'Stainless Steel, Sapphire Crystal, Rubber & Alligator-Grain Leather',
+    fit: '33mm Mini Size • HUBLOT Deployant Clasp',
+    pattern: 'Signature 6 H-Screw Diamond Bezel',
+    occasion: 'Sport Luxury, Everyday Wear & Evening Formals',
+    care: 'Wipe with soft microfiber cloth after wear.',
+    specifications: {
+      'Brand': 'HUBLOT (Geneve • Big Bang)',
+      'Case Diameter': '33mm Mini Size',
+      'Colours': 'Blue, Green, Black',
+      'Strap Options': 'Ribbed Rubber & Green Crocodile Leather',
+      'Bezel': 'Diamond-Set Steel Bezel with 6 Signature Screws',
+      'Crystal': 'Scratch-Resistant Sapphire Crystal'
+    },
+    createdAt: '2026-12-13T22:20:00Z'
   }
 ];
 

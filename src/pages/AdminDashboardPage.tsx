@@ -718,6 +718,10 @@ export const AdminDashboardPage: React.FC = () => {
                       { name: 'Silver Blue', url: '/watches/gucci-silver-blue.jpg' },
                       { name: 'Silver Green', url: '/watches/gucci-silver-green.jpg' },
                       { name: 'Silver Black', url: '/watches/gucci-silver-black.jpg' },
+                      { name: 'HUBLOT Blue', url: '/watches/hublot-33mm-blue.jpg' },
+                      { name: 'HUBLOT Green', url: '/watches/hublot-33mm-green.jpg' },
+                      { name: 'HUBLOT Black', url: '/watches/hublot-33mm-black.jpg' },
+                      { name: 'HUBLOT Green Croc', url: '/watches/hublot-33mm-green-croc.jpg' },
                     ].map((preset, pIdx) => {
                       const isAdded = formImages.includes(preset.url);
                       return (

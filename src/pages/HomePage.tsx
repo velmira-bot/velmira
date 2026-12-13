@@ -39,6 +39,13 @@ export const HomePage: React.FC = () => {
       subtitle: "Silver Bracelet • White, Blue, Green & Black",
       image: "/watches/gucci-silver-blue.jpg",
       tag: "AED 249"
+    },
+    {
+      name: "HUBLOT 33mm Mini Size",
+      categoryKey: "Men's Watches",
+      subtitle: "3 Colours + Green Crocodile Strap",
+      image: "/watches/hublot-33mm-blue.jpg",
+      tag: "AED 299"
     }
   ];
 

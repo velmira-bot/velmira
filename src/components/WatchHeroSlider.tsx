@@ -59,6 +59,17 @@ export const WATCH_SLIDES: WatchSlide[] = [
     price: '₹5,600',
     priceAED: 'AED 249',
     link: '/watches/prod-gucci-ladies-silver'
+  },
+  {
+    id: 'slide-5',
+    image: '/watches/hublot-33mm-blue.jpg',
+    category: "MEN'S WATCHES • 33MM MINI",
+    title: 'HUBLOT BIG BANG 33MM MINI SIZE',
+    subtitle: 'Diamond bezel in Blue, Green, Black & Green Crocodile strap.',
+    movement: 'Swiss Made • 33mm Mini Size • 4 Options',
+    price: '₹6,728',
+    priceAED: 'AED 299',
+    link: '/watches/prod-hublot-33mm'
   }
 ];
 
