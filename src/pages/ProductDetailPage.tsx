@@ -14,7 +14,6 @@ import {
 import { useShop } from '../context/ShopContext';
 import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
-import { PINCodeChecker } from '../components/PINCodeChecker';
 import { ProductCard } from '../components/ProductCard';
 import { Review } from '../types';
 import { openDirectProductWhatsApp } from '../utils/whatsapp';
@@ -271,11 +270,6 @@ export const ProductDetailPage: React.FC = () => {
                     <MessageCircle className="w-4 h-4 text-emerald-600" />
                     <span>WhatsApp Enquiry</span>
                   </button>
-                </div>
-
-                {/* Multi-Region Delivery Checker */}
-                <div className="mt-6">
-                  <PINCodeChecker />
                 </div>
               </div>
 
