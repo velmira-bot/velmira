@@ -46,6 +46,13 @@ export const HomePage: React.FC = () => {
       subtitle: "3 Colours + Green Crocodile Strap",
       image: "/watches/hublot-33mm-blue.jpg",
       tag: "AED 299"
+    },
+    {
+      name: "VERSACE 33mm Ladies",
+      categoryKey: "Women's Watches",
+      subtitle: "Gold, Silver + Gold & Silver",
+      image: "/watches/versace-33mm-gold.jpg",
+      tag: "AED 329"
     }
   ];
 

@@ -70,6 +70,17 @@ export const WATCH_SLIDES: WatchSlide[] = [
     price: '₹6,728',
     priceAED: 'AED 299',
     link: '/watches/prod-hublot-33mm'
+  },
+  {
+    id: 'slide-6',
+    image: '/watches/versace-33mm-gold.jpg',
+    category: 'LADIES WATCHES • 33MM',
+    title: 'VERSACE MEDUSA 33MM LADIES',
+    subtitle: 'Mother-of-pearl Medusa dial in Gold, Silver + Gold, and Silver finishes.',
+    movement: 'Swiss Made • 33mm Ladies Size • 3 Colours',
+    price: '₹7,403',
+    priceAED: 'AED 329',
+    link: '/watches/prod-versace-33mm'
   }
 ];
 

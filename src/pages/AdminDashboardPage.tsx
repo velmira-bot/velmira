@@ -722,6 +722,9 @@ export const AdminDashboardPage: React.FC = () => {
                       { name: 'HUBLOT Green', url: '/watches/hublot-33mm-green.jpg' },
                       { name: 'HUBLOT Black', url: '/watches/hublot-33mm-black.jpg' },
                       { name: 'HUBLOT Green Croc', url: '/watches/hublot-33mm-green-croc.jpg' },
+                      { name: 'VERSACE Gold', url: '/watches/versace-33mm-gold.jpg' },
+                      { name: 'VERSACE Silver+Gold', url: '/watches/versace-33mm-silver-gold.jpg' },
+                      { name: 'VERSACE Silver', url: '/watches/versace-33mm-silver.jpg' },
                     ].map((preset, pIdx) => {
                       const isAdded = formImages.includes(preset.url);
                       return (

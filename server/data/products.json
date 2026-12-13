@@ -346,5 +346,71 @@
       "Crystal": "Scratch-Resistant Sapphire Crystal"
     },
     "createdAt": "2026-12-13T22:20:00Z"
+  },
+  {
+    "id": "prod-versace-33mm",
+    "name": "VERSACE Medusa 33mm Ladies Watch",
+    "brand": "VERSACE",
+    "category": "Women's Watches",
+    "subcategory": "Swiss Luxury Quartz",
+    "originalPrice": 14828,
+    "discountedPrice": 7403,
+    "originalPriceAED": 659,
+    "priceAED": 329,
+    "discountPercentage": 50,
+    "rating": 4.9,
+    "ratingCount": 165,
+    "reviewCount": 0,
+    "images": [
+      "/watches/versace-33mm-gold.jpg",
+      "/watches/versace-33mm-silver-gold.jpg",
+      "/watches/versace-33mm-silver.jpg"
+    ],
+    "sizes": [
+      "33mm"
+    ],
+    "colors": [
+      {
+        "name": "Gold",
+        "hex": "#D4AF37",
+        "image": "/watches/versace-33mm-gold.jpg"
+      },
+      {
+        "name": "Silver + Gold",
+        "hex": "#C8B98E",
+        "image": "/watches/versace-33mm-silver-gold.jpg"
+      },
+      {
+        "name": "Silver",
+        "hex": "#D9DCE0",
+        "image": "/watches/versace-33mm-silver.jpg"
+      }
+    ],
+    "stock": 25,
+    "isFeatured": true,
+    "isTrending": true,
+    "isBestSeller": true,
+    "isNewArrival": true,
+    "isTopDeal": true,
+    "description": "Iconic VERSACE 33mm Ladies timepiece featuring a white mother-of-pearl striped dial crowned with the signature 3D Medusa head, engraved VERSACE bezel, and integrated brushed steel link bracelet. Available in Gold, Silver + Gold, and Silver finishes.",
+    "watchType": "Swiss Made • 33mm Ladies Size",
+    "dialColor": "Mother-of-Pearl Medusa",
+    "strapMaterial": "Brushed Stainless Steel Bracelet",
+    "caseMaterial": "33mm Engraved VERSACE Bezel",
+    "availability": "In Stock (Ships in 24 Hours)",
+    "fabric": "Stainless Steel / Gold Tone, Sapphire Crystal, Mother-of-Pearl",
+    "fit": "33mm Ladies Size • VERSACE Deployant Clasp",
+    "pattern": "Horizontal Bar Mother-of-Pearl Dial with Medusa Emblem",
+    "occasion": "Luxury Everyday Wear & Evening Formals",
+    "care": "Wipe with soft microfiber cloth after wear.",
+    "specifications": {
+      "Brand": "VERSACE (Swiss Made)",
+      "Case Diameter": "33mm Ladies Size",
+      "Colours": "Gold, Silver + Gold, Silver",
+      "Dial": "Mother-of-Pearl with 3D Medusa Head",
+      "Bracelet": "Integrated Link Bracelet with VERSACE Clasp",
+      "Water Resistance": "50M"
+    },
+    "createdAt": "2026-12-13T22:30:00Z"
   }
 ]
