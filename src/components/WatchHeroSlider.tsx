@@ -81,6 +81,17 @@ export const WATCH_SLIDES: WatchSlide[] = [
     price: '₹7,403',
     priceAED: 'AED 329',
     link: '/watches/prod-versace-33mm'
+  },
+  {
+    id: 'slide-7',
+    image: '/watches/cartier-19mm-gold.jpg',
+    category: 'UNISEX WATCHES • 19MM MINI',
+    title: 'CARTIER MINI SIZE 19MM UNISEX',
+    subtitle: 'Ivory Roman dial & cabochon crown in Gold, Silver+Gold, and Silver.',
+    movement: 'Swiss Made • 19mm Unisex • 3 Colours',
+    price: '₹7,403',
+    priceAED: 'AED 329',
+    link: '/watches/prod-cartier-19mm'
   }
 ];
 

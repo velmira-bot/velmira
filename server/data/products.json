@@ -412,5 +412,71 @@
       "Water Resistance": "50M"
     },
     "createdAt": "2026-12-13T22:30:00Z"
+  },
+  {
+    "id": "prod-cartier-19mm",
+    "name": "CARTIER Panthère Mini Size 19mm Unisex Watch",
+    "brand": "CARTIER",
+    "category": "Luxury Watches",
+    "subcategory": "Unisex 19mm Mini",
+    "originalPrice": 14828,
+    "discountedPrice": 7403,
+    "originalPriceAED": 659,
+    "priceAED": 329,
+    "discountPercentage": 50,
+    "rating": 4.9,
+    "ratingCount": 195,
+    "reviewCount": 0,
+    "images": [
+      "/watches/cartier-19mm-gold.jpg",
+      "/watches/cartier-19mm-silver-gold.jpg",
+      "/watches/cartier-19mm-silver.jpg"
+    ],
+    "sizes": [
+      "19mm"
+    ],
+    "colors": [
+      {
+        "name": "Gold",
+        "hex": "#D4AF37",
+        "image": "/watches/cartier-19mm-gold.jpg"
+      },
+      {
+        "name": "Silver+Gold",
+        "hex": "#C8B98E",
+        "image": "/watches/cartier-19mm-silver-gold.jpg"
+      },
+      {
+        "name": "Silver",
+        "hex": "#D9DCE0",
+        "image": "/watches/cartier-19mm-silver.jpg"
+      }
+    ],
+    "stock": 25,
+    "isFeatured": true,
+    "isTrending": true,
+    "isBestSeller": true,
+    "isNewArrival": true,
+    "isTopDeal": true,
+    "description": "Timeless CARTIER Mini Size 19mm Unisex timepiece featuring a classic ivory Roman numeral dial, blued-steel sword hands, sapphire cabochon crown, and supple brick-link bracelet. Available in Gold, Silver+Gold, and Silver finishes.",
+    "watchType": "Swiss Made • 19mm Unisex",
+    "dialColor": "Ivory Roman Dial",
+    "strapMaterial": "Brick-Link Steel Bracelet",
+    "caseMaterial": "19mm Square Mini Case",
+    "availability": "In Stock (Ships in 24 Hours)",
+    "fabric": "Stainless Steel / Gold Tone, Sapphire Crystal",
+    "fit": "19mm Mini Size • Unisex Fit • Deployant Clasp",
+    "pattern": "Classic Roman Numerals with Blued-Steel Hands",
+    "occasion": "Unisex Luxury, Everyday Elegance & Evening Formals",
+    "care": "Wipe with soft microfiber cloth after wear.",
+    "specifications": {
+      "Brand": "CARTIER (Swiss Made)",
+      "Case Diameter": "19mm Mini Size (Unisex)",
+      "Colours": "Gold, Silver+Gold, Silver",
+      "Dial": "Ivory Dial with Roman Numerals & Blued Hands",
+      "Crown": "Blue Cabochon Crown",
+      "Bracelet": "Supple Brick-Link Bracelet"
+    },
+    "createdAt": "2026-12-13T22:35:00Z"
   }
 ]

@@ -725,6 +725,9 @@ export const AdminDashboardPage: React.FC = () => {
                       { name: 'VERSACE Gold', url: '/watches/versace-33mm-gold.jpg' },
                       { name: 'VERSACE Silver+Gold', url: '/watches/versace-33mm-silver-gold.jpg' },
                       { name: 'VERSACE Silver', url: '/watches/versace-33mm-silver.jpg' },
+                      { name: 'CARTIER Gold', url: '/watches/cartier-19mm-gold.jpg' },
+                      { name: 'CARTIER Silver+Gold', url: '/watches/cartier-19mm-silver-gold.jpg' },
+                      { name: 'CARTIER Silver', url: '/watches/cartier-19mm-silver.jpg' },
                     ].map((preset, pIdx) => {
                       const isAdded = formImages.includes(preset.url);
                       return (
