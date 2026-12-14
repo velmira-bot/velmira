@@ -6,6 +6,8 @@ const API_BASE = '/api';
 // Local storage keys for resilience & fallback
 const LS_KEYS = {
   PRODUCTS: 'velmira_products_cache_v11',
+  CUSTOM_PRODUCTS: 'velmira_custom_products_v1',
+  DELETED_PRODUCT_IDS: 'velmira_deleted_product_ids_v1',
   ORDERS: 'velmira_orders_cache',
   COUPONS: 'velmira_coupons_cache',
   WISHLIST: 'velmira_wishlist_cache',
@@ -32,27 +34,57 @@ function setLocal<T>(key: string, value: T): void {
   }
 }
 
+function mergeWithLocalOverrides(baseProducts: Product[]): Product[] {
+  const deletedIds = new Set(getLocal<string[]>(LS_KEYS.DELETED_PRODUCT_IDS, []));
+  const customProducts = getLocal<Product[]>(LS_KEYS.CUSTOM_PRODUCTS, []);
+
+  const customMap = new Map<string, Product>();
+  customProducts.forEach(p => {
+    if (!deletedIds.has(p.id)) {
+      customMap.set(p.id, p);
+    }
+  });
+
+  // Base products (filtered for deletions, replaced if locally edited)
+  const mergedBase = baseProducts
+    .filter(p => !deletedIds.has(p.id))
+    .map(p => customMap.get(p.id) || p);
+
+  // Prepend newly added custom products that aren't in baseProducts
+  const baseIds = new Set(baseProducts.map(p => p.id));
+  const newCustom = customProducts.filter(p => !baseIds.has(p.id) && !deletedIds.has(p.id));
+
+  return [...newCustom, ...mergedBase];
+}
+
 export const apiService = {
   // PRODUCTS
   async getProducts(): Promise<Product[]> {
+    let baseProducts = INITIAL_PRODUCTS;
     try {
       const res = await fetch(`${API_BASE}/products`);
       if (res.ok) {
         const json = await res.json();
         if (json.data && json.data.length > 0) {
-          setLocal(LS_KEYS.PRODUCTS, json.data);
-          return json.data;
+          baseProducts = json.data;
         }
       }
     } catch {
-      // Backend not reached or proxying, fallback to local storage
+      // Backend not reached or proxying, fallback to local storage / INITIAL_PRODUCTS
+      const cached = getLocal<Product[]>(LS_KEYS.PRODUCTS, INITIAL_PRODUCTS);
+      baseProducts = cached;
     }
-    const local = getLocal<Product[]>(LS_KEYS.PRODUCTS, INITIAL_PRODUCTS);
-    setLocal(LS_KEYS.PRODUCTS, local);
-    return local;
+
+    const merged = mergeWithLocalOverrides(baseProducts);
+    setLocal(LS_KEYS.PRODUCTS, merged);
+    return merged;
   },
 
   async getProductById(id: string): Promise<Product | null> {
+    const customProducts = getLocal<Product[]>(LS_KEYS.CUSTOM_PRODUCTS, []);
+    const customMatch = customProducts.find(p => p.id === id);
+    if (customMatch) return customMatch;
+
     try {
       const res = await fetch(`${API_BASE}/products/${id}`);
       if (res.ok) {
@@ -82,9 +114,17 @@ export const apiService = {
       specifications: product.specifications || {},
     } as Product;
 
+    // Persist to custom products overlay + cache so refreshes never lose it
+    const custom = getLocal<Product[]>(LS_KEYS.CUSTOM_PRODUCTS, []);
+    setLocal(LS_KEYS.CUSTOM_PRODUCTS, [newProduct, ...custom]);
+
+    const deletedIds = getLocal<string[]>(LS_KEYS.DELETED_PRODUCT_IDS, []);
+    if (deletedIds.includes(newProduct.id)) {
+      setLocal(LS_KEYS.DELETED_PRODUCT_IDS, deletedIds.filter(d => d !== newProduct.id));
+    }
+
     const current = getLocal<Product[]>(LS_KEYS.PRODUCTS, INITIAL_PRODUCTS);
-    const updated = [newProduct, ...current];
-    setLocal(LS_KEYS.PRODUCTS, updated);
+    setLocal(LS_KEYS.PRODUCTS, [newProduct, ...current]);
 
     try {
       const res = await fetch(`${API_BASE}/products`, {
@@ -111,6 +151,16 @@ export const apiService = {
       updatedLocal = { ...current[index], ...updates };
       current[index] = updatedLocal;
       setLocal(LS_KEYS.PRODUCTS, current);
+
+      // Persist edit in custom products overlay
+      const custom = getLocal<Product[]>(LS_KEYS.CUSTOM_PRODUCTS, []);
+      const customIdx = custom.findIndex(p => p.id === id);
+      if (customIdx !== -1) {
+        custom[customIdx] = updatedLocal;
+      } else {
+        custom.unshift(updatedLocal);
+      }
+      setLocal(LS_KEYS.CUSTOM_PRODUCTS, custom);
     }
 
     try {
@@ -132,11 +182,19 @@ export const apiService = {
   },
 
   async deleteProduct(id: string): Promise<boolean> {
-    // 1. Always purge from local storage cache immediately
+    // 1. Always purge from local storage cache & record deletion so refreshes keep it deleted
     try {
       let current = getLocal<Product[]>(LS_KEYS.PRODUCTS, INITIAL_PRODUCTS);
       current = current.filter(p => p.id !== id);
       setLocal(LS_KEYS.PRODUCTS, current);
+
+      const custom = getLocal<Product[]>(LS_KEYS.CUSTOM_PRODUCTS, []);
+      setLocal(LS_KEYS.CUSTOM_PRODUCTS, custom.filter(p => p.id !== id));
+
+      const deletedIds = getLocal<string[]>(LS_KEYS.DELETED_PRODUCT_IDS, []);
+      if (!deletedIds.includes(id)) {
+        setLocal(LS_KEYS.DELETED_PRODUCT_IDS, [...deletedIds, id]);
+      }
     } catch (e) {
       console.warn('Failed to update local products cache:', e);
     }
